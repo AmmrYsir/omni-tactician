@@ -8,7 +8,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "bow",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/4388032/3994bf669d81438b23a3d2a0c9ecdd0b.png/show",
+    "imageUrl": "/cards/characters/ororon.png",
     "skills": [
       {
         "id": "ororon_normal",
@@ -69,7 +69,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/4388033/8b6f3a66913aa3c285d2a77d9f1bee7e.png/show",
+    "imageUrl": "/cards/characters/skirk.png",
     "skills": [
       {
         "id": "skirk_normal",
@@ -121,7 +121,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 11,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/4388040/99897636679b5fb4fb1344bfa97f802b.png/show",
+    "imageUrl": "/cards/characters/consecrated_horned_crocodile.png",
     "skills": [
       {
         "id": "consecrated_horned_crocodile_normal",
@@ -173,7 +173,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 11,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/4378314/71bdda9908991f5e5e7d467038297c95.png/show",
+    "imageUrl": "/cards/characters/escoffier.png",
     "skills": [
       {
         "id": "escoffier_normal",
@@ -235,7 +235,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/4378318/794b4f683453a2ef7acd186febde7544.png/show",
+    "imageUrl": "/cards/characters/gaming.png",
     "skills": [
       {
         "id": "gaming_normal",
@@ -287,7 +287,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 12,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/4378313/08117fa75bae65cbdfd6604a6cb74782.png/show",
+    "imageUrl": "/cards/characters/black_serpent_knight_rockbreaker_ax.png",
     "skills": [
       {
         "id": "black_serpent_knight_rockbreaker_ax_normal",
@@ -339,7 +339,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/4331691/68d8dba7112a64168b135d18e2b4561c.png/show",
+    "imageUrl": "/cards/characters/varesa.png",
     "skills": [
       {
         "id": "varesa_normal",
@@ -391,7 +391,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/4331685/0d4acad3dc624ddb9b71e6f6bec81322.png/show",
+    "imageUrl": "/cards/characters/ifa.png",
     "skills": [
       {
         "id": "ifa_normal",
@@ -443,7 +443,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 12,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/4331684/e2bbeffe76fbf7841defb65fefdfbb65.png/show",
+    "imageUrl": "/cards/characters/hydro_tulpa.png",
     "skills": [
       {
         "id": "hydro_tulpa_normal",
@@ -495,7 +495,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "polearm",
     "maxHp": 12,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/4283705/a52562762f39ed2f0e28f9d3bd79fc31.png/show",
+    "imageUrl": "/cards/characters/iansan.png",
     "skills": [
       {
         "id": "iansan_normal",
@@ -547,7 +547,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "catalyst",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/4283701/208bbf50cf6c8c0982265f549d48ea35.png/show",
+    "imageUrl": "/cards/characters/yumemizuki_mizuki.png",
     "skills": [
       {
         "id": "yumemizuki_mizuki_normal",
@@ -608,7 +608,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 12,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/4283711/a67625c16feeca25b6e546268180c5d1.png/show",
+    "imageUrl": "/cards/characters/lord_of_eroded_primal_fire.png",
     "skills": [
       {
         "id": "lord_of_eroded_primal_fire_normal",
@@ -660,7 +660,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "catalyst",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/4244892/a69b3923584500ce8e9dbab0e2ec4842.png/show",
+    "imageUrl": "/cards/characters/lan_yan.png",
     "skills": [
       {
         "id": "lan_yan_normal",
@@ -713,7 +713,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "catalyst",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/4244899/684ac418e98401a41d88a2d183f097ea.png/show",
+    "imageUrl": "/cards/characters/shikanoin_heizou.png",
     "skills": [
       {
         "id": "shikanoin_heizou_normal",
@@ -766,7 +766,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 7,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/4244894/602712a92e36499e2d8aceea0a96ebcd.png/show",
+    "imageUrl": "/cards/characters/gluttonous_yumkasaur_mountain_king.png",
     "skills": [
       {
         "id": "gluttonous_yumkasaur_mountain_king_normal",
@@ -819,7 +819,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "bow",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/4211177/7dc3b6f16389a44d63e988a4259f7985.png/show",
+    "imageUrl": "/cards/characters/chasca.png",
     "skills": [
       {
         "id": "chasca_normal",
@@ -871,7 +871,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "catalyst",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/4211182/73ebd953ec122aff31fb29df99380c2f.png/show",
+    "imageUrl": "/cards/characters/citlali.png",
     "skills": [
       {
         "id": "citlali_normal",
@@ -923,7 +923,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "claymore",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/4211173/0b712155feb14f687c2e3ef5e8281ee8.png/show",
+    "imageUrl": "/cards/characters/mavuika.png",
     "skills": [
       {
         "id": "mavuika_normal",
@@ -975,7 +975,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/4171961/1b6bbf93b4332df46675b0d6c754bd42.png/show",
+    "imageUrl": "/cards/characters/xilonen.png",
     "skills": [
       {
         "id": "xilonen_normal",
@@ -1027,7 +1027,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "bow",
     "maxHp": 10,
     "maxEnergy": 4,
-    "imageUrl": "https://img.game8.co/4171963/24efce57a618cd0445f39e0141a90df9.png/show",
+    "imageUrl": "/cards/characters/sethos.png",
     "skills": [
       {
         "id": "sethos_normal",
@@ -1079,7 +1079,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "polearm",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/4151023/f2c1ddbc35aaf72df0bf00b894a4a9a1.png/show",
+    "imageUrl": "/cards/characters/emilie.png",
     "skills": [
       {
         "id": "emilie_normal",
@@ -1140,7 +1140,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "polearm",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/4151016/440f8af2963c5fb8559e42aafac43624.png/show",
+    "imageUrl": "/cards/characters/kachina.png",
     "skills": [
       {
         "id": "kachina_normal",
@@ -1201,7 +1201,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "catalyst",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/4080292/7317577e692e3ba5c066b38d6b0e1ec4.png/show",
+    "imageUrl": "/cards/characters/mualani.png",
     "skills": [
       {
         "id": "mualani_normal",
@@ -1262,7 +1262,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/4080289/4ca253f9bd59e59958c0ff0f7320b8d7.png/show",
+    "imageUrl": "/cards/characters/clorinde.png",
     "skills": [
       {
         "id": "clorinde_normal",
@@ -1314,7 +1314,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/4062892/9f26f4f6b8f65b7663692f6272a54aa6.png/show",
+    "imageUrl": "/cards/characters/golden_wolflord.png",
     "skills": [
       {
         "id": "golden_wolflord_normal",
@@ -1375,7 +1375,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/4062889/bce61dc07124562d326f4cc0a2b9611a.png/show",
+    "imageUrl": "/cards/characters/sigewinne.png",
     "skills": [
       {
         "id": "sigewinne_normal",
@@ -1427,7 +1427,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/4062888/f945550a5ffb6df3ab44626770fa29a3.png/show",
+    "imageUrl": "/cards/characters/rosaria.png",
     "skills": [
       {
         "id": "rosaria_normal",
@@ -1488,7 +1488,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 8,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/4062899/2d92b10ea68081133c633f8015863200.png/show",
+    "imageUrl": "/cards/characters/abyss_lector_violet_lightning.png",
     "skills": [
       {
         "id": "abyss_lector_violet_lightning_normal",
@@ -1540,7 +1540,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/4062900/d6cb4bb33f1d8f2e4598f3eeb737f056.png/show",
+    "imageUrl": "/cards/characters/eremite_floral_ring_dancer.png",
     "skills": [
       {
         "id": "eremite_floral_ring_dancer_normal",
@@ -1592,7 +1592,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/4062898/ddd89676196d9ecac4c303da129303b7.png/show",
+    "imageUrl": "/cards/characters/chiori.png",
     "skills": [
       {
         "id": "chiori_normal",
@@ -1644,7 +1644,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3980660/d5170689049005954fdcac1f9c261de9.png/show",
+    "imageUrl": "/cards/characters/hydro_hilichurl_rogue.png",
     "skills": [
       {
         "id": "hydro_hilichurl_rogue_normal",
@@ -1696,7 +1696,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "claymore",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3980669/6f46b6974dacbf9f286ba4f5d3a673fa.png/show",
+    "imageUrl": "/cards/characters/freminet.png",
     "skills": [
       {
         "id": "freminet_normal",
@@ -1748,7 +1748,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "catalyst",
     "maxHp": 9,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3980679/e4e12c94de945825a6eaf6d0274f0d90.png/show",
+    "imageUrl": "/cards/characters/xianyun.png",
     "skills": [
       {
         "id": "xianyun_normal",
@@ -1800,7 +1800,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "polearm",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3937773/9925b548286a8a0abd536ad8d63a7f4f.png/show",
+    "imageUrl": "/cards/characters/chevreuse.png",
     "skills": [
       {
         "id": "chevreuse_normal",
@@ -1852,7 +1852,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "claymore",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3937780/4101a912e599dd646a42cbd14badbce9.png/show",
+    "imageUrl": "/cards/characters/navia.png",
     "skills": [
       {
         "id": "navia_normal",
@@ -1904,7 +1904,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3937778/82abb044a57e370ba7730ad74cbcb075.png/show",
+    "imageUrl": "/cards/characters/frost_operative.png",
     "skills": [
       {
         "id": "frost_operative_normal",
@@ -1956,7 +1956,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3897334/cbf8660289faa18d2dfb428432836f6d.png/show",
+    "imageUrl": "/cards/characters/guardian_of_apeps_oasis.png",
     "skills": [
       {
         "id": "guardian_of_apeps_oasis_normal",
@@ -2008,7 +2008,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3897317/9033aae410b202f35d182cbf4dadf576.png/show",
+    "imageUrl": "/cards/characters/consecrated_flying_serpent.png",
     "skills": [
       {
         "id": "consecrated_flying_serpent_normal",
@@ -2060,7 +2060,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3897324/ba0b6e8835172b62042294588560bbf1.png/show",
+    "imageUrl": "/cards/characters/consecrated_scorpion.png",
     "skills": [
       {
         "id": "consecrated_scorpion_normal",
@@ -2112,7 +2112,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3897315/8da27f609b58be7ce51183af6835f3da.png/show",
+    "imageUrl": "/cards/characters/all_devouring_narwhal.png",
     "skills": [
       {
         "id": "all_devouring_narwhal_normal",
@@ -2164,7 +2164,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "claymore",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3897316/0004affdaf8c102ec64e1215e7ef4fc6.png/show",
+    "imageUrl": "/cards/characters/kaveh.png",
     "skills": [
       {
         "id": "kaveh_normal",
@@ -2216,7 +2216,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "polearm",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3897318/90fc41f00a21988ea7a3a9ed758c1041.png/show",
+    "imageUrl": "/cards/characters/yun_jin.png",
     "skills": [
       {
         "id": "yun_jin_normal",
@@ -2268,7 +2268,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "claymore",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3897343/233136261361bc4550de18bac042db66.png/show",
+    "imageUrl": "/cards/characters/xinyan.png",
     "skills": [
       {
         "id": "xinyan_normal",
@@ -2320,7 +2320,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3897323/96d19ad680bda26b872a464b10271cfe.png/show",
+    "imageUrl": "/cards/characters/furina_pneuma.png",
     "skills": [
       {
         "id": "furina_pneuma_normal",
@@ -2373,7 +2373,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3897328/cd9e2d1f04a350001581fc78aee76300.png/show",
+    "imageUrl": "/cards/characters/furina_ousia.png",
     "skills": [
       {
         "id": "furina_ousia_normal",
@@ -2426,7 +2426,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "catalyst",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3897327/34402618737bb14b1afd52a0d7f337e7.png/show",
+    "imageUrl": "/cards/characters/wriothesley.png",
     "skills": [
       {
         "id": "wriothesley_normal",
@@ -2478,7 +2478,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3871876/fe5a249d3cbf01e6d294525cb3c1bad6.png/show",
+    "imageUrl": "/cards/characters/kuki_shinobu.png",
     "skills": [
       {
         "id": "kuki_shinobu_normal",
@@ -2531,7 +2531,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "bow",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3871875/e6a0a2c12006a044eb93776adbe39927.png/show",
+    "imageUrl": "/cards/characters/faruzan.png",
     "skills": [
       {
         "id": "faruzan_normal",
@@ -2592,7 +2592,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 6,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3871938/979ff79091d56134fb2b7726808e3187.png/show",
+    "imageUrl": "/cards/characters/abyss_herald_wicked_torrents.png",
     "skills": [
       {
         "id": "abyss_herald_wicked_torrents_normal",
@@ -2644,7 +2644,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 6,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3871873/c3ba9347f86041fe0a4614ba7b45fba7.png/show",
+    "imageUrl": "/cards/characters/emperor_of_fire_and_iron.png",
     "skills": [
       {
         "id": "emperor_of_fire_and_iron_normal",
@@ -2696,7 +2696,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3853685/a2a6b9ce25b05bca67c6a3bfa8632ec2.png/show",
+    "imageUrl": "/cards/characters/fatui_electro_cicin_mage.png",
     "skills": [
       {
         "id": "fatui_electro_cicin_mage_normal",
@@ -2749,7 +2749,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3853684/67f2b8a4d6ee203832d70f2e9ea40edc.png/show",
+    "imageUrl": "/cards/characters/kirara.png",
     "skills": [
       {
         "id": "kirara_normal",
@@ -2801,7 +2801,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "catalyst",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3853687/371902258b95bd84cb3fa6c0890e3864.png/show",
+    "imageUrl": "/cards/characters/neuvillette.png",
     "skills": [
       {
         "id": "neuvillette_normal",
@@ -2853,7 +2853,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "catalyst",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3853688/30fd7b2819e06551ee363a555f0220f4.png/show",
+    "imageUrl": "/cards/characters/charlotte.png",
     "skills": [
       {
         "id": "charlotte_normal",
@@ -2915,7 +2915,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "polearm",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3829076/0a450b39f3cd3742d5809710bcb40e98.png/show",
+    "imageUrl": "/cards/characters/thoma.png",
     "skills": [
       {
         "id": "thoma_normal",
@@ -2967,7 +2967,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "claymore",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3829079/b10d28d088dd61c2830896f1d73a627b.png/show",
+    "imageUrl": "/cards/characters/sayu.png",
     "skills": [
       {
         "id": "sayu_normal",
@@ -3028,7 +3028,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 8,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3829084/03a592ac9c54414a157282cca62969b7.png/show",
+    "imageUrl": "/cards/characters/cryo_hypostasis.png",
     "skills": [
       {
         "id": "cryo_hypostasis_normal",
@@ -3089,7 +3089,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 8,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3829081/a9a9d9e1fd672bff289cfc99b13deb15.png/show",
+    "imageUrl": "/cards/characters/millennial_pearl_seahorse.png",
     "skills": [
       {
         "id": "millennial_pearl_seahorse_normal",
@@ -3150,7 +3150,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "catalyst",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3810024/2deb8ea3727cf65d616fe7dfe652571a.png/show",
+    "imageUrl": "/cards/characters/crimson_witch_of_embers.png",
     "skills": [
       {
         "id": "crimson_witch_of_embers_normal",
@@ -3202,7 +3202,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "catalyst",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3810021/ce498ce47cbc6d71806bf6b97fe9f6c9.png/show",
+    "imageUrl": "/cards/characters/signora.png",
     "skills": [
       {
         "id": "signora_normal",
@@ -3254,7 +3254,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3810016/d2370589e655d080c0dbeca4f5df0de2.png/show",
+    "imageUrl": "/cards/characters/azhdaha.png",
     "skills": [
       {
         "id": "azhdaha_normal",
@@ -3306,7 +3306,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3810022/88e106271e90d0ead8bcbb0bfe2ecfb5.png/show",
+    "imageUrl": "/cards/characters/layla.png",
     "skills": [
       {
         "id": "layla_normal",
@@ -3367,7 +3367,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "bow",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3810023/291840ab9b907d2120e13880ce6a150d.png/show",
+    "imageUrl": "/cards/characters/yelan.png",
     "skills": [
       {
         "id": "yelan_normal",
@@ -3419,7 +3419,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "bow",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3810020/ba2a498ca3221d6008f49ca8f9798687.png/show",
+    "imageUrl": "/cards/characters/lyney.png",
     "skills": [
       {
         "id": "lyney_normal",
@@ -3480,7 +3480,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3810012/9fcf29c2edcc34c95ec564b1eeefc8fe.png/show",
+    "imageUrl": "/cards/characters/lynette.png",
     "skills": [
       {
         "id": "lynette_normal",
@@ -3541,7 +3541,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "bow",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3810018/676b0ab7c2c02aeffd26c5e8f91c0a7e.png/show",
+    "imageUrl": "/cards/characters/gorou.png",
     "skills": [
       {
         "id": "gorou_normal",
@@ -3602,7 +3602,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3810013/972207ceca8dab08119f692175566bca.png/show",
+    "imageUrl": "/cards/characters/alhaitham.png",
     "skills": [
       {
         "id": "alhaitham_normal",
@@ -3654,7 +3654,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3810015/e13efffe9d8e824ca2660e7a955bf602.png/show",
+    "imageUrl": "/cards/characters/eremite_scorching_loremaster.png",
     "skills": [
       {
         "id": "eremite_scorching_loremaster_normal",
@@ -3715,7 +3715,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3810019/b84da2f7d7708c474037615178baffa4.png/show",
+    "imageUrl": "/cards/characters/thunder_manifestation.png",
     "skills": [
       {
         "id": "thunder_manifestation_normal",
@@ -3776,7 +3776,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3810014/f2c143960863cc9d75bc038352ec26f1.png/show",
+    "imageUrl": "/cards/characters/dvalin.png",
     "skills": [
       {
         "id": "dvalin_normal",
@@ -3828,7 +3828,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3790428/2174012721fa68aa73aeb288d0aefc5d.png/show",
+    "imageUrl": "/cards/characters/nilou.png",
     "skills": [
       {
         "id": "nilou_normal",
@@ -3889,7 +3889,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3790426/88679a59ee0d0dfa34b1c430d1986f82.png/show",
+    "imageUrl": "/cards/characters/dori.png",
     "skills": [
       {
         "id": "dori_normal",
@@ -3959,7 +3959,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3790424/a734c0c00ac29b4a9fb1737caff45a79.png/show",
+    "imageUrl": "/cards/characters/baizhu.png",
     "skills": [
       {
         "id": "baizhu_normal",
@@ -4020,7 +4020,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "polearm",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3769106/ff8455e87b92de446134d62b7e7544b9.png/show",
+    "imageUrl": "/cards/characters/yaoyao.png",
     "skills": [
       {
         "id": "yaoyao_normal",
@@ -4072,7 +4072,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "claymore",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3769099/bebad94cdbd4288ca0abc7808d4a6776.png/show",
+    "imageUrl": "/cards/characters/dehya.png",
     "skills": [
       {
         "id": "dehya_normal",
@@ -4124,7 +4124,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "catalyst",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3769102/4174cf56b2a57c3adb6d42c274c30e6e.png/show",
+    "imageUrl": "/cards/characters/wanderer.png",
     "skills": [
       {
         "id": "wanderer_normal",
@@ -4176,7 +4176,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "catalyst",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3749233/38be89b57ed91ec478db1c0602d146df.png/show",
+    "imageUrl": "/cards/characters/lisa.png",
     "skills": [
       {
         "id": "lisa_normal",
@@ -4228,7 +4228,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3749247/68fd957854b9daeab4025bd77f2bc1ed.png/show",
+    "imageUrl": "/cards/characters/albedo.png",
     "skills": [
       {
         "id": "albedo_normal",
@@ -4280,7 +4280,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3749235/80dea862307c5bb7ced63f2d6f1eb933.png/show",
+    "imageUrl": "/cards/characters/qiqi.png",
     "skills": [
       {
         "id": "qiqi_normal",
@@ -4332,7 +4332,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "polearm",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3730790/297ca6e59cf62879210a3c3ee463824f.png/show",
+    "imageUrl": "/cards/characters/candace.png",
     "skills": [
       {
         "id": "candace_normal",
@@ -4384,7 +4384,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "catalyst",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3730796/bfcaa11f2b880a97c9264d22fe6817f9.png/show",
+    "imageUrl": "/cards/characters/yanfei.png",
     "skills": [
       {
         "id": "yanfei_normal",
@@ -4436,7 +4436,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3730802/8c8218e0201c7304b05f74f5081522e2.png/show",
+    "imageUrl": "/cards/characters/kaedehara_kazuha.png",
     "skills": [
       {
         "id": "kaedehara_kazuha_normal",
@@ -4497,7 +4497,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "polearm",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3705982/7045b4c3e10b4a3fff3b6c876d0f3a60.png/show",
+    "imageUrl": "/cards/characters/shenhe.png",
     "skills": [
       {
         "id": "shenhe_normal",
@@ -4558,7 +4558,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "bow",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3705995/0f7eed1940fc38a63a9a9578eb7af0a0.png/show",
+    "imageUrl": "/cards/characters/tartaglia.png",
     "skills": [
       {
         "id": "tartaglia_normal",
@@ -4610,7 +4610,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "bow",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3705990/6c63aa75be2981ca745277ea71082b06.png/show",
+    "imageUrl": "/cards/characters/amber.png",
     "skills": [
       {
         "id": "amber_normal",
@@ -4662,7 +4662,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "polearm",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3705967/68b3ea8b4d49ac5ff8e8ce6fc1bf91cb.png/show",
+    "imageUrl": "/cards/characters/hu_tao.png",
     "skills": [
       {
         "id": "hu_tao_normal",
@@ -4714,7 +4714,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "polearm",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3705996/d2d01d6486e857d858024a16b3f6a583.png/show",
+    "imageUrl": "/cards/characters/raiden_shogun.png",
     "skills": [
       {
         "id": "raiden_shogun_normal",
@@ -4766,7 +4766,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "catalyst",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3705991/7a4c86902e62c212ea31d25e1d52bba9.png/show",
+    "imageUrl": "/cards/characters/yae_miko.png",
     "skills": [
       {
         "id": "yae_miko_normal",
@@ -4818,7 +4818,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "bow",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3705985/9d1806aed756a74b9b8a62c111fcf175.png/show",
+    "imageUrl": "/cards/characters/venti.png",
     "skills": [
       {
         "id": "venti_normal",
@@ -4879,7 +4879,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "polearm",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3705966/ff517789c5dc4cafd870c8f6ad4f4946.png/show",
+    "imageUrl": "/cards/characters/xiao.png",
     "skills": [
       {
         "id": "xiao_normal",
@@ -4931,7 +4931,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "polearm",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3706010/fa8efdc488116b6626908637bcb5af3b.png/show",
+    "imageUrl": "/cards/characters/zhongli.png",
     "skills": [
       {
         "id": "zhongli_normal",
@@ -4992,7 +4992,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "catalyst",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3705987/3ab684dd6d0f59c03f4d63bb02538e55.png/show",
+    "imageUrl": "/cards/characters/nahida.png",
     "skills": [
       {
         "id": "nahida_normal",
@@ -5044,7 +5044,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3705993/e38989b23966507ac7814bab337e4482.png/show",
+    "imageUrl": "/cards/characters/fatui_cryo_cicin_mage.png",
     "skills": [
       {
         "id": "fatui_cryo_cicin_mage_normal",
@@ -5106,7 +5106,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 6,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3705976/83759d31a774d42b3af52fdb5c0d5ee7.png/show",
+    "imageUrl": "/cards/characters/abyss_lector_fathomless_flames.png",
     "skills": [
       {
         "id": "abyss_lector_fathomless_flames_normal",
@@ -5167,7 +5167,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 8,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3705954/a68a547f1e88f16584340f40782cb3a1.png/show",
+    "imageUrl": "/cards/characters/electro_hypostasis.png",
     "skills": [
       {
         "id": "electro_hypostasis_normal",
@@ -5228,7 +5228,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "bow",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3672691/faf247e08c4143177cb24c35a1b5a501.png/show",
+    "imageUrl": "/cards/characters/tighnari.png",
     "skills": [
       {
         "id": "tighnari_normal",
@@ -5289,7 +5289,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "claymore",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3672690/d847b40a6b5abbf8c952ef8b9e694f25.png/show",
+    "imageUrl": "/cards/characters/arataki_itto.png",
     "skills": [
       {
         "id": "arataki_itto_normal",
@@ -5341,7 +5341,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3672694/bab3668de9f623b6c8260cfa6311d4b3.png/show",
+    "imageUrl": "/cards/characters/kamisato_ayato.png",
     "skills": [
       {
         "id": "kamisato_ayato_normal",
@@ -5402,7 +5402,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "bow",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3652058/03e7e7739e0f82912562ea33792062cb.png/show",
+    "imageUrl": "/cards/characters/kujou_sara.png",
     "skills": [
       {
         "id": "kujou_sara_normal",
@@ -5472,7 +5472,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "catalyst",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3652070/2f10ae98869d8eaae3f89785b6f8799c.png/show",
+    "imageUrl": "/cards/characters/kokomi.png",
     "skills": [
       {
         "id": "kokomi_normal",
@@ -5533,7 +5533,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "claymore",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3652055/2285b61ba0a714fbede9a18f20636d52.png/show",
+    "imageUrl": "/cards/characters/eula.png",
     "skills": [
       {
         "id": "eula_normal",
@@ -5594,7 +5594,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "claymore",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3631091/e99ced93852f913a6864e61fc04d46f2.png/show",
+    "imageUrl": "/cards/characters/beidou.png",
     "skills": [
       {
         "id": "beidou_normal",
@@ -5646,7 +5646,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "catalyst",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3631090/603da90cac080903a6df2f54e21d7280.png/show",
+    "imageUrl": "/cards/characters/klee.png",
     "skills": [
       {
         "id": "klee_normal",
@@ -5698,7 +5698,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3620956/8f0409e0056952b8aa891032492a7ea0.png/show",
+    "imageUrl": "/cards/characters/keqing.png",
     "skills": [
       {
         "id": "keqing_normal",
@@ -5750,7 +5750,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "bow",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3620953/405703c6a182207d0cd45203ff41d261.png/show",
+    "imageUrl": "/cards/characters/ganyu.png",
     "skills": [
       {
         "id": "ganyu_normal",
@@ -5811,7 +5811,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "bow",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3620949/01fd391a5f3932c39f31b13674b3dde7.png/show",
+    "imageUrl": "/cards/characters/diona.png",
     "skills": [
       {
         "id": "diona_normal",
@@ -5873,7 +5873,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "claymore",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3620951/ced70888582ef9bb1e7d193e5a6ddfe7.png/show",
+    "imageUrl": "/cards/characters/chongyun.png",
     "skills": [
       {
         "id": "chongyun_normal",
@@ -5925,7 +5925,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3620948/c6d0e46c27b1161ad87aa5ce44222d31.png/show",
+    "imageUrl": "/cards/characters/kamisato_ayaka.png",
     "skills": [
       {
         "id": "kamisato_ayaka_normal",
@@ -5986,7 +5986,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "catalyst",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3620954/4e83ba53df017fb20c2662eb56187ab0.png/show",
+    "imageUrl": "/cards/characters/barbara.png",
     "skills": [
       {
         "id": "barbara_normal",
@@ -6048,7 +6048,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3620950/60169cf43704df395033a9d1dd69b2c0.png/show",
+    "imageUrl": "/cards/characters/xingqiu.png",
     "skills": [
       {
         "id": "xingqiu_normal",
@@ -6100,7 +6100,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "catalyst",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3620947/f94af2e6e27b0d174e3ceaadcdb83b0d.png/show",
+    "imageUrl": "/cards/characters/mona.png",
     "skills": [
       {
         "id": "mona_normal",
@@ -6161,7 +6161,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "polearm",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3620925/41286ea78b63f757dd689db46dcad854.png/show",
+    "imageUrl": "/cards/characters/xiangling.png",
     "skills": [
       {
         "id": "xiangling_normal",
@@ -6213,7 +6213,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "bow",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3620928/86d80bc15dd772e3fcf16403d8efb26a.png/show",
+    "imageUrl": "/cards/characters/yoimiya.png",
     "skills": [
       {
         "id": "yoimiya_normal",
@@ -6265,7 +6265,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "bow",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3620923/c2197f01ab569881f2fe7df9fa95a564.png/show",
+    "imageUrl": "/cards/characters/fischl.png",
     "skills": [
       {
         "id": "fischl_normal",
@@ -6326,7 +6326,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "claymore",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3620924/943646202fcd704092319309cbd91fd0.png/show",
+    "imageUrl": "/cards/characters/razor.png",
     "skills": [
       {
         "id": "razor_normal",
@@ -6378,7 +6378,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "polearm",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3620952/636d6ebf313f7a9432f23453eaf6faba.png/show",
+    "imageUrl": "/cards/characters/cyno.png",
     "skills": [
       {
         "id": "cyno_normal",
@@ -6430,7 +6430,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3620946/8eb57bb57f4b7ff861bd73801e8564ac.png/show",
+    "imageUrl": "/cards/characters/jean.png",
     "skills": [
       {
         "id": "jean_normal",
@@ -6492,7 +6492,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "claymore",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3620929/18cab8bbbd89be2ef63365b0b3fea781.png/show",
+    "imageUrl": "/cards/characters/noelle.png",
     "skills": [
       {
         "id": "noelle_normal",
@@ -6544,7 +6544,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "bow",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3620944/aac3afe8fb17e4075903cc72b31b27da.png/show",
+    "imageUrl": "/cards/characters/collei.png",
     "skills": [
       {
         "id": "collei_normal",
@@ -6605,7 +6605,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "catalyst",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3620955/c55e5f64ad59c50f213ef22c41c2ec80.png/show",
+    "imageUrl": "/cards/characters/ningguang.png",
     "skills": [
       {
         "id": "ningguang_normal",
@@ -6657,7 +6657,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 9,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3620927/5cf15d860ff134a4e74c49c9dffac473.png/show",
+    "imageUrl": "/cards/characters/fatui_pyro_agent.png",
     "skills": [
       {
         "id": "fatui_pyro_agent_normal",
@@ -6709,7 +6709,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3620961/b394951cefbc8751779d1057f6471f01.png/show",
+    "imageUrl": "/cards/characters/rhodeia_of_loch.png",
     "skills": [
       {
         "id": "rhodeia_of_loch_normal",
@@ -6770,7 +6770,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3620964/0828d35452d89a83660a3ac3e89fc76e.png/show",
+    "imageUrl": "/cards/characters/maguu_kenki.png",
     "skills": [
       {
         "id": "maguu_kenki_normal",
@@ -6822,7 +6822,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3620963/cfa4bfeadce592d8cd871c881d2d84fa.png/show",
+    "imageUrl": "/cards/characters/stonehide_lawachurl.png",
     "skills": [
       {
         "id": "stonehide_lawachurl_normal",
@@ -6874,7 +6874,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3620962/fa56abd127882ce5f17ef19f255ee88e.png/show",
+    "imageUrl": "/cards/characters/mirror_maiden.png",
     "skills": [
       {
         "id": "mirror_maiden_normal",
@@ -6926,7 +6926,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3620926/673b7add84ee9565b6ac98392c4a7666.png/show",
+    "imageUrl": "/cards/characters/kaeya.png",
     "skills": [
       {
         "id": "kaeya_normal",
@@ -6978,7 +6978,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "catalyst",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3620945/806a69c3909c8866f7b2f64911483164.png/show",
+    "imageUrl": "/cards/characters/sucrose.png",
     "skills": [
       {
         "id": "sucrose_normal",
@@ -7039,7 +7039,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3620673/ebacbd403b29b34d94d07fe96ce7ef9a.png/show",
+    "imageUrl": "/cards/characters/bennett.png",
     "skills": [
       {
         "id": "bennett_normal",
@@ -7092,7 +7092,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3620633/0d60d62cd76b514e79ccea4ae698eb88.png/show",
+    "imageUrl": "/cards/characters/jadeplume_terrorshroom.png",
     "skills": [
       {
         "id": "jadeplume_terrorshroom_normal",
@@ -7144,7 +7144,7 @@ export const CATALOG_CHARACTERS: readonly CharacterCard[] = [
     "weapon": "claymore",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3620640/31bf387a5715c09d22ba3e16e317532f.png/show",
+    "imageUrl": "/cards/characters/diluc.png",
     "skills": [
       {
         "id": "diluc_normal",

@@ -8,7 +8,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 4,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3621629/9fe3fe3c023be5a7cc80e5d429982ddc.png/show",
+    "imageUrl": "/cards/characters/anemo_samachurl.png",
     "isEnemy": true,
     "skills": [
       {
@@ -68,7 +68,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 8,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3621633/23606face3260b1d3d957c6c11508e33.png/show",
+    "imageUrl": "/cards/characters/blazing_axe_mitachurl.png",
     "isEnemy": true,
     "skills": [
       {
@@ -121,7 +121,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 8,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3621900/9d57746594718ebcddcf4ad05857f9cb.png/show",
+    "imageUrl": "/cards/characters/crackling_axe_mitachurl.png",
     "isEnemy": true,
     "skills": [
       {
@@ -174,7 +174,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 4,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3621637/93cfee88a857092a03f96c1f96ce9ac8.png/show",
+    "imageUrl": "/cards/characters/cryo_abyss_mage.png",
     "isEnemy": true,
     "skills": [
       {
@@ -227,7 +227,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 3,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3621634/1610532478e74709879e706ef2cb28f4.png/show",
+    "imageUrl": "/cards/characters/cryo_hilichurl_shooter.png",
     "isEnemy": true,
     "skills": [
       {
@@ -281,7 +281,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 4,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3621632/0f87c79f42ccf5e27b9e9266cdc01122.png/show",
+    "imageUrl": "/cards/characters/dendro_samachurl.png",
     "isEnemy": true,
     "skills": [
       {
@@ -332,7 +332,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 4,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3714042/bf40abeb0d41a1fc40e48518e36c0a44.png/show",
+    "imageUrl": "/cards/characters/electro_abyss_mage.png",
     "isEnemy": true,
     "skills": [
       {
@@ -394,7 +394,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 3,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3621636/9801000aa6d8b56df8e3ead7be98a1ea.png/show",
+    "imageUrl": "/cards/characters/electro_hilichurl_shooter.png",
     "isEnemy": true,
     "skills": [
       {
@@ -448,7 +448,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 4,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3621628/bd37ec1a41f080e4f0d803afd89a2c49.png/show",
+    "imageUrl": "/cards/characters/electro_slime.png",
     "isEnemy": true,
     "skills": [
       {
@@ -502,7 +502,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3621631/8b2a7bd9a0516a01f247d92877c4b903.png/show",
+    "imageUrl": "/cards/characters/fatui_skirmisher_anemoboxer_vanguard.png",
     "isEnemy": true,
     "skills": [
       {
@@ -556,7 +556,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3716649/a2703a6e2ef862ff6e2554908325d62c.png/show",
+    "imageUrl": "/cards/characters/fatui_skirmisher_cryogunner_legionnaire.png",
     "isEnemy": true,
     "skills": [
       {
@@ -609,7 +609,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3712373/0694a369f65cde4e79f27774fce4f4f1.png/show",
+    "imageUrl": "/cards/characters/fatui_skirmisher_electrohammer_vanguard.png",
     "isEnemy": true,
     "skills": [
       {
@@ -662,7 +662,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3712372/52fa753108cbac5a139033da01519b98.png/show",
+    "imageUrl": "/cards/characters/fatui_skirmisher_geochanter_bracer.png",
     "isEnemy": true,
     "skills": [
       {
@@ -715,7 +715,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3621630/5bfb0ad2e61e2498ed35e31bbfc2aebe.png/show",
+    "imageUrl": "/cards/characters/fatui_skirmisher_hydrogunner_legionnaire.png",
     "isEnemy": true,
     "skills": [
       {
@@ -768,7 +768,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3712369/22b95de4be7025252cb8a893b3218f1c.png/show",
+    "imageUrl": "/cards/characters/fatui_skirmisher_pyroslinger_bracer.png",
     "isEnemy": true,
     "skills": [
       {
@@ -821,7 +821,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 4,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3714039/e38c3ead3ea506a7749fabb4cbd66a8a.png/show",
+    "imageUrl": "/cards/characters/geo_samachurl.png",
     "isEnemy": true,
     "skills": [
       {
@@ -872,7 +872,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 7,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3712371/99f415a7c016255ce881b16f29e25b43.png/show",
+    "imageUrl": "/cards/characters/grounded_geoshroom.png",
     "isEnemy": true,
     "skills": [
       {
@@ -925,7 +925,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 7,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3712370/693bac674a72dbbcc3432268abf51274.png/show",
+    "imageUrl": "/cards/characters/grounded_hydroshroom.png",
     "isEnemy": true,
     "skills": [
       {
@@ -978,7 +978,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 4,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3623642/2f1174ff4cb5871915811e07fb299a18.png/show",
+    "imageUrl": "/cards/characters/hilichurl_berserker.png",
     "isEnemy": true,
     "skills": [
       {
@@ -1031,7 +1031,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 4,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3621635/2ccd9a2e0a863670098559600ffabd70.png/show",
+    "imageUrl": "/cards/characters/hilichurl_fighter.png",
     "isEnemy": true,
     "skills": [
       {
@@ -1080,7 +1080,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 3,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3621626/29f884775907ca59c9f8c06f764a77ec.png/show",
+    "imageUrl": "/cards/characters/hilichurl_shooter.png",
     "isEnemy": true,
     "skills": [
       {
@@ -1132,7 +1132,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 4,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3622627/941263572b842d13aaaae46eef1693ec.png/show",
+    "imageUrl": "/cards/characters/hydro_abyss_mage.png",
     "isEnemy": true,
     "skills": [
       {
@@ -1185,7 +1185,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 4,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3622717/7d0b92d11608e171cefbe4431845a047.png/show",
+    "imageUrl": "/cards/characters/hydro_samachurl.png",
     "isEnemy": true,
     "skills": [
       {
@@ -1245,7 +1245,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 4,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3621972/98aba253dfdc99f877ca482ee36f1e5f.png/show",
+    "imageUrl": "/cards/characters/hydro_slime.png",
     "isEnemy": true,
     "skills": [
       {
@@ -1299,7 +1299,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 8,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3621627/fd64ded71ea10bf8c131adfa1c794a9b.png/show",
+    "imageUrl": "/cards/characters/ice_shieldwall_mitachurl.png",
     "isEnemy": true,
     "skills": [
       {
@@ -1352,7 +1352,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3622715/492339f8954a4bbacacc2df6a7676d13.png/show",
+    "imageUrl": "/cards/characters/kairagi_dancing_thunder.png",
     "isEnemy": true,
     "skills": [
       {
@@ -1405,7 +1405,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3622712/e0b6dac0d44cc0352f68a8aad389d57c.png/show",
+    "imageUrl": "/cards/characters/kairagi_fiery_might.png",
     "isEnemy": true,
     "skills": [
       {
@@ -1458,7 +1458,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 6,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3622716/62c5ea9bf40735ac457cf9d5cc2e2263.png/show",
+    "imageUrl": "/cards/characters/nobushi_hitsukeban.png",
     "isEnemy": true,
     "skills": [
       {
@@ -1511,7 +1511,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 6,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3622714/2bc7ddc1c66b6dfc97290b03e4a80adf.png/show",
+    "imageUrl": "/cards/characters/nobushi_jintouban.png",
     "isEnemy": true,
     "skills": [
       {
@@ -1562,7 +1562,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 6,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3622713/197c687b3d7fc00cec063c7fcc8891b7.png/show",
+    "imageUrl": "/cards/characters/nobushi_kikouban.png",
     "isEnemy": true,
     "skills": [
       {
@@ -1615,7 +1615,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 4,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3621539/08ab6c386272cd1c9df704db6e585957.png/show",
+    "imageUrl": "/cards/characters/pyro_abyss_mage.png",
     "isEnemy": true,
     "skills": [
       {
@@ -1668,7 +1668,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 8,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3714040/cb4bf1c674dd399cafae87b6345c080f.png/show",
+    "imageUrl": "/cards/characters/rock_shieldwall_mitachurl.png",
     "isEnemy": true,
     "skills": [
       {
@@ -1721,7 +1721,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 10,
     "maxEnergy": 3,
-    "imageUrl": "https://img.game8.co/3712368/cce3e263646e421f71721813b35d4e1e.png/show",
+    "imageUrl": "/cards/characters/rockfond_rifthound.png",
     "isEnemy": true,
     "skills": [
       {
@@ -1774,7 +1774,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 6,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3714041/625e8e67bc7bef042de889a81159afe2.png/show",
+    "imageUrl": "/cards/characters/winged_cryoshroom.png",
     "isEnemy": true,
     "skills": [
       {
@@ -1827,7 +1827,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 6,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3624674/a153fb40aaa57c58fde66e6dbd107c0f.png/show",
+    "imageUrl": "/cards/characters/winged_dendroshroom.png",
     "isEnemy": true,
     "skills": [
       {
@@ -1880,7 +1880,7 @@ export const CATALOG_ENEMIES: readonly CharacterCard[] = [
     "weapon": "sword",
     "maxHp": 8,
     "maxEnergy": 2,
-    "imageUrl": "https://img.game8.co/3714038/19d75ee7b4b824144cd38904161880e3.png/show",
+    "imageUrl": "/cards/characters/wooden_shieldwall_mitachurl.png",
     "isEnemy": true,
     "skills": [
       {
