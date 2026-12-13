@@ -268,12 +268,14 @@ describe('Phase 3 Data: Storage, Presets & Bundle Import/Export', () => {
 
   it('builds CardDatabase with starters and custom overrides', () => {
     const baseDb = buildCardDatabase();
-    expect(Object.keys(baseDb.characters)).toHaveLength(38);
-    expect(Object.keys(baseDb.actions)).toHaveLength(28);
+    const baseCharCount = Object.keys(baseDb.characters).length;
+    const baseActionCount = Object.keys(baseDb.actions).length;
+    expect(baseCharCount).toBeGreaterThanOrEqual(150);
+    expect(baseActionCount).toBeGreaterThanOrEqual(400);
 
     const extendedDb = buildCardDatabase([customChar], [customAction]);
-    expect(Object.keys(extendedDb.characters)).toHaveLength(39);
-    expect(Object.keys(extendedDb.actions)).toHaveLength(29);
+    expect(Object.keys(extendedDb.characters)).toHaveLength(baseCharCount + 1);
+    expect(Object.keys(extendedDb.actions)).toHaveLength(baseActionCount + 1);
     expect(extendedDb.characters.custom_kazuha.isCustom).toBe(true);
     expect(extendedDb.actions.custom_adeptus.isCustom).toBe(true);
 

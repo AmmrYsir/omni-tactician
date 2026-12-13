@@ -1,3 +1,6 @@
+import { STARTER_ACTION_MAP } from '../data/actions.ts';
+import { STARTER_CHARACTER_MAP } from '../data/characters.ts';
+import { STARTER_ENEMY_MAP } from '../data/enemies.ts';
 import { applyAction } from '../engine/reducer.ts';
 import { createBurningFlameSummon } from '../engine/reactions.ts';
 import {
@@ -548,10 +551,22 @@ export function slugifyId(input: string, prefix: string): string {
   return clean ? `${prefix}_${clean}` : `${prefix}_${Date.now()}`;
 }
 
-export function getCharacterCardImageUrl(cardId: string): string {
-  return `/cards/characters/${cardId}.png`;
+export function getCharacterCardImageUrl(
+  cardId: string,
+  cardDb?: CardDatabase,
+): string {
+  if (STARTER_CHARACTER_MAP[cardId] || STARTER_ENEMY_MAP[cardId]) {
+    return `/cards/characters/${cardId}.png`;
+  }
+  return cardDb?.characters[cardId]?.imageUrl ?? `/cards/characters/${cardId}.png`;
 }
 
-export function getActionCardImageUrl(cardId: string): string {
-  return `/cards/actions/${cardId}.png`;
+export function getActionCardImageUrl(
+  cardId: string,
+  cardDb?: CardDatabase,
+): string {
+  if (STARTER_ACTION_MAP[cardId]) {
+    return `/cards/actions/${cardId}.png`;
+  }
+  return cardDb?.actions[cardId]?.imageUrl ?? `/cards/actions/${cardId}.png`;
 }

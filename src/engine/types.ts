@@ -113,6 +113,7 @@ export interface CharacterCard {
   maxHp: number;
   maxEnergy: number;
   skills: [SkillSpec, SkillSpec, SkillSpec];
+  imageUrl?: string;
   isCustom?: boolean;
   isEnemy?: boolean;
 }
@@ -238,6 +239,7 @@ export interface ActionCard {
   characterId?: string;
   description: string;
   effect: ActionCardEffect;
+  imageUrl?: string;
   isCustom?: boolean;
 }
 

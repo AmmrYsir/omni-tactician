@@ -386,7 +386,7 @@ function SideBoard({
                 {/* Official GITCG Character Card Art (falls back cleanly to elemental emblem for custom cards) */}
                 <img
                   className="tcg-card-art"
-                  src={getCharacterCardImageUrl(char.cardId)}
+                  src={getCharacterCardImageUrl(char.cardId, cardDb)}
                   alt={char.name}
                   loading="lazy"
                   onError={(e) => {

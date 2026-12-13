@@ -27,6 +27,9 @@ import {
   type WeaponType,
 } from '../engine/types.ts';
 import { STARTER_ACTION_MAP, STARTER_ACTIONS } from './actions.ts';
+import { CATALOG_ACTIONS } from './catalogActions.ts';
+import { CATALOG_CHARACTERS } from './catalogCharacters.ts';
+import { CATALOG_ENEMIES } from './catalogEnemies.ts';
 import { STARTER_CHARACTER_MAP, STARTER_CHARACTERS } from './characters.ts';
 import { STARTER_ENEMIES } from './enemies.ts';
 
@@ -728,6 +731,12 @@ export function buildCardDatabase(
   customActions: readonly ActionCard[] = [],
 ): CardDatabase {
   const characters: Record<string, CharacterCard> = {};
+  for (const card of CATALOG_CHARACTERS) {
+    characters[card.id] = card;
+  }
+  for (const card of CATALOG_ENEMIES) {
+    characters[card.id] = card;
+  }
   for (const card of STARTER_CHARACTERS) {
     characters[card.id] = card;
   }
@@ -739,6 +748,9 @@ export function buildCardDatabase(
   }
 
   const actions: Record<string, ActionCard> = {};
+  for (const card of CATALOG_ACTIONS) {
+    actions[card.id] = card;
+  }
   for (const card of STARTER_ACTIONS) {
     actions[card.id] = card;
   }

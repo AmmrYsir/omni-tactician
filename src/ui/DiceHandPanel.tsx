@@ -419,7 +419,7 @@ export function DiceHandPanel({
                   <div className="hand-card-art-wrap">
                     <img
                       className="hand-card-art"
-                      src={getActionCardImageUrl(card.id)}
+                      src={getActionCardImageUrl(card.id, cardDb)}
                       alt={card.name}
                       loading="lazy"
                       onError={(e) => {
