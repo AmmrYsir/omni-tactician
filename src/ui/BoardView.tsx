@@ -92,12 +92,19 @@ function CostPillsView({
   );
 }
 
+interface CharacterRosterOption {
+  id: string;
+  name: string;
+  element: CharacterState['element'];
+  isEnemy: boolean;
+}
+
 interface SideBoardProps {
   side: PlayerId;
   player: PlayerState;
   state: GameState;
   cardDb: CardDatabase;
-  sortedCharacters: { id: string; name: string; element: CharacterState['element'] }[];
+  sortedCharacters: CharacterRosterOption[];
   summonTemplates: ReturnType<typeof getAvailableSummonTemplates>;
   onUpdateState: (nextState: GameState, description?: string) => void;
   onUsePlayerSkill?: (skillIndex: 0 | 1 | 2) => void;
@@ -122,6 +129,37 @@ function SideBoard({
   const totalDice = countTotalDice(player.dice);
   const totalShield = getTotalShield(player);
   const cs = player.combatStatus;
+  const isMonsterBoard = player.characters.some(
+    (ch) => Boolean(cardDb.characters[ch.cardId]?.isEnemy),
+  );
+
+  const characterOptions = useMemo(
+    () => sortedCharacters.filter((c) => !c.isEnemy),
+    [sortedCharacters],
+  );
+  const enemyOptions = useMemo(
+    () => sortedCharacters.filter((c) => c.isEnemy),
+    [sortedCharacters],
+  );
+
+  const handleToggleMonsterBoard = () => {
+    const targetIds: [string, string, string] = isMonsterBoard
+      ? ['nahida', 'fischl', 'keqing']
+      : ['blazing_axe_mitachurl', 'ice_shieldwall_mitachurl', 'electro_hilichurl_shooter'];
+    let next = state;
+    for (let i = 0; i < 3; i += 1) {
+      const slotIdx = i as CharacterIndex;
+      if (cardDb.characters[targetIds[i]]) {
+        next = replaceCharacterSlot(next, 'opponent', slotIdx, targetIds[i], cardDb);
+      }
+    }
+    onUpdateState(
+      next,
+      isMonsterBoard
+        ? 'Switched Opponent Board to Character cards.'
+        : 'Switched Opponent Board to PvE Monster cards.',
+    );
+  };
 
   const handleAddSummon = (summonId: string) => {
     if (!summonId) return;
@@ -145,6 +183,16 @@ function SideBoard({
         </div>
 
         <div className="board-header-controls">
+          {!isPlayer && (
+            <button
+              type="button"
+              className={`toggle-chip ${isMonsterBoard ? 'active' : ''}`}
+              onClick={handleToggleMonsterBoard}
+              title="Switch Opponent Board between Character cards and PvE Monster / Enemy cards"
+            >
+              <span>{isMonsterBoard ? 'Monsters' : 'vs Monsters'}</span>
+            </button>
+          )}
           <button
             type="button"
             className={`toggle-chip ${player.hasEndedRound ? 'ended' : ''}`}
@@ -409,11 +457,30 @@ function SideBoard({
                       )
                     }
                   >
-                    {sortedCharacters.map((c) => (
-                      <option key={c.id} value={c.id}>
-                        {c.name}
-                      </option>
-                    ))}
+                    {isPlayer ? (
+                      characterOptions.map((c) => (
+                        <option key={c.id} value={c.id}>
+                          {c.name}
+                        </option>
+                      ))
+                    ) : (
+                      <>
+                        <optgroup label="Monsters / Enemies">
+                          {enemyOptions.map((c) => (
+                            <option key={c.id} value={c.id}>
+                              {c.name}
+                            </option>
+                          ))}
+                        </optgroup>
+                        <optgroup label="Characters">
+                          {characterOptions.map((c) => (
+                            <option key={c.id} value={c.id}>
+                              {c.name}
+                            </option>
+                          ))}
+                        </optgroup>
+                      </>
+                    )}
                   </select>
 
                 <div className="tcg-card-controls">
@@ -769,7 +836,12 @@ export function BoardView({
   const sortedCharacters = useMemo(
     () =>
       Object.values(cardDb.characters)
-        .map((c) => ({ id: c.id, name: c.name, element: c.element }))
+        .map((c) => ({
+          id: c.id,
+          name: c.name,
+          element: c.element,
+          isEnemy: Boolean(c.isEnemy),
+        }))
         .sort((a, b) => a.name.localeCompare(b.name)),
     [cardDb],
   );

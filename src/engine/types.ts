@@ -114,6 +114,7 @@ export interface CharacterCard {
   maxEnergy: number;
   skills: [SkillSpec, SkillSpec, SkillSpec];
   isCustom?: boolean;
+  isEnemy?: boolean;
 }
 
 export const ACTION_CARD_CATEGORIES = [

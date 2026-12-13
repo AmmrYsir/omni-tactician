@@ -268,11 +268,11 @@ describe('Phase 3 Data: Storage, Presets & Bundle Import/Export', () => {
 
   it('builds CardDatabase with starters and custom overrides', () => {
     const baseDb = buildCardDatabase();
-    expect(Object.keys(baseDb.characters)).toHaveLength(18);
+    expect(Object.keys(baseDb.characters)).toHaveLength(38);
     expect(Object.keys(baseDb.actions)).toHaveLength(28);
 
     const extendedDb = buildCardDatabase([customChar], [customAction]);
-    expect(Object.keys(extendedDb.characters)).toHaveLength(19);
+    expect(Object.keys(extendedDb.characters)).toHaveLength(39);
     expect(Object.keys(extendedDb.actions)).toHaveLength(29);
     expect(extendedDb.characters.custom_kazuha.isCustom).toBe(true);
     expect(extendedDb.actions.custom_adeptus.isCustom).toBe(true);
@@ -287,8 +287,8 @@ describe('Phase 3 Data: Storage, Presets & Bundle Import/Export', () => {
     expect(overrideDb.characters.diluc.isCustom).toBe(true);
   });
 
-  it('bootstraps valid initial match states for all 3 STARTER_PRESETS and rejects unknown IDs', () => {
-    expect(STARTER_PRESETS).toHaveLength(3);
+  it('bootstraps valid initial match states for all STARTER_PRESETS and rejects unknown IDs', () => {
+    expect(STARTER_PRESETS).toHaveLength(5);
     const cardDb = buildCardDatabase();
 
     for (const preset of STARTER_PRESETS) {
@@ -306,7 +306,7 @@ describe('Phase 3 Data: Storage, Presets & Bundle Import/Export', () => {
         preset.opponentCharacters,
       );
       expect(state.player.characters.every((c) => c.alive && c.hp === 10)).toBe(true);
-      expect(state.opponent.characters.every((c) => c.alive && c.hp === 10)).toBe(true);
+      expect(state.opponent.characters.every((c) => c.alive && c.hp === c.maxHp)).toBe(true);
 
       // 8 rolled starter dice each (2 omni + 3 active + 2 second + 1 third)
       expect(countTotalDice(state.player.dice)).toBe(8);
@@ -446,7 +446,7 @@ describe('Phase 3 Data: Storage, Presets & Bundle Import/Export', () => {
     // Without localStorage (Node default), helpers degrade gracefully without throwing
     expect(loadCustomCharacters()).toEqual([]);
     expect(loadCustomActions()).toEqual([]);
-    expect(loadTeamPresets()).toHaveLength(3);
+    expect(loadTeamPresets()).toHaveLength(5);
 
     // Mock localStorage on globalThis for full CRUD test
     const backing = new Map<string, string>();
@@ -484,9 +484,9 @@ describe('Phase 3 Data: Storage, Presets & Bundle Import/Export', () => {
       expect(deleteCustomAction('custom_adeptus')).toHaveLength(0);
 
       const withPreset = upsertTeamPreset(customPreset);
-      expect(withPreset).toHaveLength(4); // 3 built-in + 1 custom
+      expect(withPreset).toHaveLength(6); // 5 built-in + 1 custom
       const afterDelete = deleteTeamPreset('preset_custom_kazuha');
-      expect(afterDelete).toHaveLength(3);
+      expect(afterDelete).toHaveLength(5);
     } finally {
       if (prevStorage === undefined) {
         delete g.localStorage;

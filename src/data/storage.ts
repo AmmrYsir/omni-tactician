@@ -28,6 +28,7 @@ import {
 } from '../engine/types.ts';
 import { STARTER_ACTION_MAP, STARTER_ACTIONS } from './actions.ts';
 import { STARTER_CHARACTER_MAP, STARTER_CHARACTERS } from './characters.ts';
+import { STARTER_ENEMIES } from './enemies.ts';
 
 export interface TeamPreset {
   id: string;
@@ -96,6 +97,46 @@ export const STARTER_PRESETS: readonly TeamPreset[] = [
       'calxs_arts',
       'dawn_winery',
       'northern_smoked_chicken',
+    ],
+    isBuiltIn: true,
+  },
+  {
+    id: 'preset_pve_mitachurl_ambush',
+    name: 'PvE: Hilichurl & Mitachurl Ambush',
+    description:
+      'Tavern Challenge matchup against Blazing Axe Mitachurl, Ice Shieldwall Mitachurl, and Electro Hilichurl Shooter.',
+    playerCharacters: ['diluc', 'xingqiu', 'bennett'],
+    opponentCharacters: [
+      'blazing_axe_mitachurl',
+      'ice_shieldwall_mitachurl',
+      'electro_hilichurl_shooter',
+    ],
+    playerHand: [
+      'bestest_travel_companion',
+      'leave_it_to_me',
+      'changing_shifts',
+      'paimon',
+      'lotus_flower_crisp',
+    ],
+    isBuiltIn: true,
+  },
+  {
+    id: 'preset_pve_fatui_squad',
+    name: 'PvE: Fatui Skirmisher Squad',
+    description:
+      'Tavern Challenge matchup against Fatui Pyroslinger, Hydrogunner, and Cryogunner.',
+    playerCharacters: ['kamisato_ayaka', 'mona', 'ganyu'],
+    opponentCharacters: [
+      'fatui_pyroslinger',
+      'fatui_hydrogunner',
+      'fatui_cryogunner',
+    ],
+    playerHand: [
+      'bestest_travel_companion',
+      'strategize',
+      'katheryne',
+      'minty_meat_rolls',
+      'sweet_madame',
     ],
     isBuiltIn: true,
   },
@@ -688,6 +729,9 @@ export function buildCardDatabase(
 ): CardDatabase {
   const characters: Record<string, CharacterCard> = {};
   for (const card of STARTER_CHARACTERS) {
+    characters[card.id] = card;
+  }
+  for (const card of STARTER_ENEMIES) {
     characters[card.id] = card;
   }
   for (const card of customCharacters) {
