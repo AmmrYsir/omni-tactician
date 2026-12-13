@@ -448,20 +448,24 @@ export default function App() {
           <button
             type="button"
             className="cmd-btn"
+            style={{ padding: '5px 8px' }}
             onClick={handleUndo}
             disabled={!canUndo}
             title="Undo (Ctrl+Z)"
+            aria-label="Undo"
           >
-            ↶ Undo
+            ↶
           </button>
           <button
             type="button"
             className="cmd-btn"
+            style={{ padding: '5px 8px' }}
             onClick={handleRedo}
             disabled={!canRedo}
             title="Redo (Ctrl+Y)"
+            aria-label="Redo"
           >
-            ↷ Redo
+            ↷
           </button>
 
           <select
@@ -525,7 +529,7 @@ export default function App() {
               onClick={() => setShowSavePreset(true)}
               title="Save current teams & hand as a reusable preset"
             >
-              Save Preset
+              Save
             </button>
           )}
 
@@ -535,7 +539,7 @@ export default function App() {
             onClick={handleResetMatch}
             title="Reset board to selected preset defaults"
           >
-            Reset Match
+            Reset
           </button>
 
           <button

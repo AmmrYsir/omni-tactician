@@ -20,6 +20,7 @@ import {
   DICE_DISPLAY_ORDER,
   DICE_LABELS,
   ELEMENT_LABELS,
+  getActionCardImageUrl,
   getCostPills,
   getOffElementDice,
   rollRandomDice,
@@ -410,47 +411,59 @@ export function DiceHandPanel({
               const isPickingTuneDie = tuningHandIndex === handIdx;
 
               return (
-                <div key={`${cardId}-${handIdx}`} className="hand-card-tile">
-                  <div>
-                    <div className="hand-card-head">
-                      <span className="hand-card-name">{card.name}</span>
-                      <span className="cost-pills">
-                        {costPills.length === 0 ? (
-                          <span className="cost-pill free">0</span>
-                        ) : (
-                          costPills.map((pill, pIdx) => (
-                            <span key={pIdx} className="cost-pill" title={pill.label}>
-                              {pill.kind === 'matching' && pill.element && (
-                                <ElementIcon element={pill.element} size={10} />
-                              )}
-                              {pill.kind === 'omni' && <ElementIcon element="omni" size={10} />}
-                              <span>
-                                {pill.amount}
-                                {pill.kind === 'anySame' ? '≡' : ''}
-                              </span>
+                <div
+                  key={`${cardId}-${handIdx}`}
+                  className="hand-card-tile"
+                  title={`${card.name} (${CATEGORY_LABELS[card.category]}) — ${card.description}`}
+                >
+                  <div className="hand-card-art-wrap">
+                    <img
+                      className="hand-card-art"
+                      src={getActionCardImageUrl(card.id)}
+                      alt={card.name}
+                      loading="lazy"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                      }}
+                    />
+                    <div className="hand-card-art-scrim" />
+                    <span className="hand-card-cost-corner">
+                      {costPills.length === 0 ? (
+                        <span className="cost-pill free">0</span>
+                      ) : (
+                        costPills.map((pill, pIdx) => (
+                          <span key={pIdx} className="cost-pill" title={pill.label}>
+                            {pill.kind === 'matching' && pill.element && (
+                              <ElementIcon element={pill.element} size={10} />
+                            )}
+                            {pill.kind === 'omni' && <ElementIcon element="omni" size={10} />}
+                            <span>
+                              {pill.amount}
+                              {pill.kind === 'anySame' ? '≡' : ''}
                             </span>
-                          ))
-                        )}
-                      </span>
-                    </div>
-
-                    <div className="hand-card-meta">
-                      <span className="cat-badge">{CATEGORY_LABELS[card.category]}</span>
-                      {card.isFastAction && (
-                        <span className="fast-badge" title="Fast Action">
-                          <StatIcon kind="fast" size={9} />
-                          Fast
-                        </span>
+                          </span>
+                        ))
                       )}
-                    </div>
-                  </div>
-
-                  <div className="hand-card-desc" title={card.description}>
-                    {card.description}
+                    </span>
+                    <button
+                      type="button"
+                      className="hand-card-remove"
+                      onClick={() => handleRemoveCard(handIdx)}
+                      title="Remove card from hand"
+                      aria-label={`Remove ${card.name}`}
+                    >
+                      ×
+                    </button>
+                    {card.isFastAction && (
+                      <span className="hand-card-fast-tag" title="Fast Action">
+                        <StatIcon kind="fast" size={9} />
+                      </span>
+                    )}
+                    <div className="hand-card-title-overlay">{card.name}</div>
                   </div>
 
                   {needsTarget && (
-                    <div className="inline-row" style={{ gap: 3, flexWrap: 'wrap' }}>
+                    <div className="inline-row" style={{ gap: 2, justifyContent: 'center', flexWrap: 'wrap' }}>
                       {([0, 1, 2] as const).map((cIdx) => {
                         const ch = player.characters[cIdx];
                         return (
@@ -458,7 +471,7 @@ export function DiceHandPanel({
                             key={cIdx}
                             type="button"
                             className={`toggle-chip ${targetIdx === cIdx ? 'active' : ''}`}
-                            style={{ padding: '1px 5px', fontSize: 10 }}
+                            style={{ padding: '1px 4px', fontSize: 9.5 }}
                             disabled={!ch.alive}
                             onClick={() =>
                               setCardTargets((prev) => ({
@@ -478,7 +491,7 @@ export function DiceHandPanel({
                     <button
                       type="button"
                       className="cmd-btn primary"
-                      style={{ padding: '3px 8px', fontSize: 11, flex: 1 }}
+                      style={{ padding: '2px 5px', fontSize: 10.5, flex: 1 }}
                       disabled={!canAfford}
                       onClick={() => {
                         setTuningHandIndex(null);
@@ -491,7 +504,7 @@ export function DiceHandPanel({
                     <button
                       type="button"
                       className={`cmd-btn ${isPickingTuneDie ? 'gold' : ''}`}
-                      style={{ padding: '3px 8px', fontSize: 11, flex: 1 }}
+                      style={{ padding: '2px 5px', fontSize: 10.5, flex: 1 }}
                       disabled={!canTuneNow}
                       onClick={() => handleTuneClick(handIdx, cardId)}
                       title={
@@ -501,16 +514,6 @@ export function DiceHandPanel({
                       }
                     >
                       Tune
-                    </button>
-
-                    <button
-                      type="button"
-                      className="icon-x-btn"
-                      onClick={() => handleRemoveCard(handIdx)}
-                      title="Remove card from hand"
-                      aria-label={`Remove ${card.name}`}
-                    >
-                      ×
                     </button>
                   </div>
 

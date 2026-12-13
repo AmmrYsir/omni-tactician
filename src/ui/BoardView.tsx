@@ -28,6 +28,7 @@ import {
   ELEMENT_COLORS,
   ELEMENT_LABELS,
   getAvailableSummonTemplates,
+  getCharacterCardImageUrl,
   getCostPills,
   removeSummonAt,
   removeSupportAt,
@@ -334,6 +335,18 @@ function SideBoard({
                 className={`tcg-card ${isActive ? 'is-active' : ''} ${!char.alive ? 'is-ko' : ''} ${char.frozen ? 'is-frozen' : ''}`}
                 style={{ '--char-el-color': elColor } as CSSProperties}
               >
+                {/* Official GITCG Character Card Art (falls back cleanly to elemental emblem for custom cards) */}
+                <img
+                  className="tcg-card-art"
+                  src={getCharacterCardImageUrl(char.cardId)}
+                  alt={char.name}
+                  loading="lazy"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                  }}
+                />
+                <div className="tcg-card-scrim" />
+
                 {/* Top-Left Crimson HP Gem */}
                 <div
                   className={`hp-gem ${hpTone}`}
@@ -345,9 +358,6 @@ function SideBoard({
                 {/* Top-Center Elemental Crest */}
                 <div className="card-el-crest">
                   <ElementIcon element={char.element} size={15} />
-                  <span style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 600 }}>
-                    {ELEMENT_LABELS[char.element]}
-                  </span>
                 </div>
 
                 {/* Right-Edge Vertical Energy Crystal Rail */}
@@ -379,11 +389,15 @@ function SideBoard({
                   })}
                 </div>
 
-                {/* Center Emblem Ring & Character Selector */}
+                {/* Center Fallback Emblem Ring (visible if custom card has no art) & Character Nameplate */}
                 <div className="tcg-portrait-area">
                   <div className="tcg-emblem-ring">
-                    <ElementIcon element={char.element} size={30} />
+                    <ElementIcon element={char.element} size={28} />
                   </div>
+                </div>
+
+                {/* Bottom Nameplate + Micro-Controls */}
+                <div className="tcg-card-bottom">
                   <select
                     className="char-select-inline"
                     value={char.cardId}
@@ -401,15 +415,7 @@ function SideBoard({
                       </option>
                     ))}
                   </select>
-                </div>
 
-                {!char.alive && (
-                  <div className="ko-overlay-pill">
-                    <span>KO</span>
-                  </div>
-                )}
-
-                {/* Bottom Micro-Controls */}
                 <div className="tcg-card-controls">
                   <div className="hp-micro-group">
                     <button
@@ -462,6 +468,13 @@ function SideBoard({
                     {char.frozen && <span>Frozen</span>}
                   </button>
                 </div>
+                </div>
+
+                {!char.alive && (
+                  <div className="ko-overlay-pill">
+                    <span>KO</span>
+                  </div>
+                )}
               </article>
 
               {/* 1-Click Elemental Aura Pills */}

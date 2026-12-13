@@ -104,17 +104,23 @@ button:disabled {
 
 .command-bar {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 9px 14px;
+  gap: 8px;
+  padding: 7px 12px;
   background: linear-gradient(180deg, rgba(24, 30, 49, 0.96), rgba(15, 19, 32, 0.98));
   border: 1px solid var(--gold-border);
   border-radius: var(--radius-md);
   box-shadow:
     0 8px 24px rgba(0, 0, 0, 0.45),
     inset 0 1px 0 rgba(232, 213, 167, 0.12);
+}
+
+@media (max-width: 1120px) {
+  .command-bar {
+    flex-wrap: wrap;
+  }
 }
 
 .cmd-group {
@@ -281,14 +287,14 @@ button:disabled {
 }
 
 .cmd-select {
-  padding: 5px 10px;
+  padding: 5px 8px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--gold-border);
   background: var(--bg-inset);
   color: var(--text-primary);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
-  max-width: 240px;
+  max-width: 195px;
 }
 
 .cmd-select:focus {
@@ -494,24 +500,59 @@ button:disabled {
   gap: 6px;
 }
 
-/* Authentic GITCG Character Card Frame */
+/* Authentic GITCG Portrait Character Card Frame */
 .tcg-card {
   position: relative;
   width: 100%;
-  min-height: 214px;
+  max-width: 146px;
+  height: 210px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 10px 10px 9px;
+  padding: 6px;
   border-radius: 12px;
-  border: 1.5px solid rgba(211, 188, 142, 0.34);
+  border: 2px solid rgba(211, 188, 142, 0.46);
   background:
     radial-gradient(circle at 50% 34%, color-mix(in srgb, var(--char-el-color, #d3bc8e) 22%, transparent), transparent 68%),
     linear-gradient(165deg, #1b2238 0%, #111625 60%, #0d101b 100%);
   box-shadow:
-    0 6px 18px rgba(0, 0, 0, 0.45),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+    0 6px 18px rgba(0, 0, 0, 0.48),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
   transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tcg-card-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 10px;
+  z-index: 1;
+}
+
+.tcg-card-scrim {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: linear-gradient(
+    180deg,
+    rgba(9, 12, 21, 0.35) 0%,
+    rgba(9, 12, 21, 0) 32%,
+    rgba(9, 12, 21, 0.25) 62%,
+    rgba(9, 12, 21, 0.92) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+.tcg-card-bottom {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
 }
 
 .tcg-card.is-active {
@@ -564,11 +605,18 @@ button:disabled {
 
 /* Top-center elemental crest medallion */
 .card-el-crest {
+  position: relative;
+  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  margin-top: -2px;
+  width: 24px;
+  height: 24px;
+  margin: -10px auto 0;
+  border-radius: 50%;
+  background: rgba(11, 14, 24, 0.92);
+  border: 1.5px solid var(--gold-border-strong);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
 }
 
 /* Right-edge vertical Energy Crystal Pips */
@@ -606,14 +654,15 @@ button:disabled {
   color: #fffbeb;
 }
 
-/* Center Character Crest / Portrait Emblem + Name */
+/* Center Fallback Emblem Ring */
 .tcg-portrait-area {
+  position: relative;
+  z-index: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 12px 18px 6px;
+  flex: 1;
   text-align: center;
 }
 
@@ -632,14 +681,13 @@ button:disabled {
 
 .char-select-inline {
   width: 100%;
-  max-width: 160px;
-  padding: 3px 6px;
-  border-radius: 6px;
+  padding: 2px 4px;
+  border-radius: 5px;
   border: 1px solid transparent;
-  background: rgba(11, 14, 24, 0.55);
+  background: rgba(11, 14, 24, 0.65);
   color: var(--text-primary);
   font-family: var(--font-display);
-  font-size: 12.5px;
+  font-size: 11px;
   font-weight: 700;
   text-align: center;
   text-overflow: ellipsis;
@@ -1247,26 +1295,20 @@ button:disabled {
   font-weight: 600;
 }
 
-/* Action Hand Grid (Compact Gold-Trimmed Cards) */
+/* Action Hand Grid (Compact Horizontal Card Tiles with Official Art) */
 .hand-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-
-@media (max-width: 520px) {
-  .hand-grid {
-    grid-template-columns: 1fr;
-  }
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 7px;
 }
 
 .hand-card-tile {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 6px;
-  padding: 8px 9px;
-  border-radius: var(--radius-md);
+  gap: 5px;
+  padding: 4px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--gold-border);
   background: linear-gradient(170deg, rgba(25, 32, 52, 0.92), rgba(13, 17, 29, 0.96));
   transition: border-color 0.15s;
@@ -1274,6 +1316,90 @@ button:disabled {
 
 .hand-card-tile:hover {
   border-color: var(--gold-border-strong);
+}
+
+.hand-card-art-wrap {
+  position: relative;
+  width: 100%;
+  height: 82px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #1b2238, #0d101b);
+  border: 1px solid rgba(211, 188, 142, 0.25);
+}
+
+.hand-card-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.hand-card-art-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(9, 12, 21, 0.15) 0%, rgba(9, 12, 21, 0.9) 100%);
+  pointer-events: none;
+}
+
+.hand-card-cost-corner {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  z-index: 2;
+}
+
+.hand-card-fast-tag {
+  position: absolute;
+  bottom: 24px;
+  right: 3px;
+  z-index: 2;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgba(14, 116, 144, 0.85);
+  color: #a5f3fc;
+  display: grid;
+  place-items: center;
+}
+
+.hand-card-remove {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  z-index: 3;
+  width: 16px;
+  height: 16px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(9, 12, 21, 0.78);
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+
+.hand-card-remove:hover {
+  color: #fca5a5;
+  background: rgba(127, 29, 29, 0.9);
+}
+
+.hand-card-title-overlay {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 3px;
+  z-index: 2;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-primary);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .hand-card-head {

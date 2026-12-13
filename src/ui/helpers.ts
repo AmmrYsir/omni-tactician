@@ -547,3 +547,11 @@ export function slugifyId(input: string, prefix: string): string {
     .replace(/^_+|_+$/g, '');
   return clean ? `${prefix}_${clean}` : `${prefix}_${Date.now()}`;
 }
+
+export function getCharacterCardImageUrl(cardId: string): string {
+  return `/cards/characters/${cardId}.png`;
+}
+
+export function getActionCardImageUrl(cardId: string): string {
+  return `/cards/actions/${cardId}.png`;
+}
