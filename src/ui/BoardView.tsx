@@ -134,16 +134,16 @@ function SideBoard({
   };
 
   return (
-    <section
-      className={`side-board ${isPlayer ? 'is-player' : 'is-opponent'}`}
-      aria-label={isPlayer ? 'Your Board' : 'Opponent Board'}
-    >
-      {/* Side Header */}
-      <div className="side-header">
-        <div className="side-title-row">
-          <span className={`side-label ${side}`}>
+    <section aria-label={isPlayer ? 'Your Board' : 'Opponent Board'}>
+      {/* Ornamental Divider Title + Side Controls */}
+      <div className="board-banner" style={{ marginBottom: 10 }}>
+        <div className="board-divider-title">
+          <span className="board-divider-label">
             {isPlayer ? 'Your Board' : 'Opponent Board'}
           </span>
+        </div>
+
+        <div className="board-header-controls">
           <button
             type="button"
             className={`toggle-chip ${player.hasEndedRound ? 'ended' : ''}`}
@@ -159,13 +159,10 @@ function SideBoard({
           >
             {player.hasEndedRound ? 'Ended Round' : 'In Round'}
           </button>
-        </div>
 
-        <div className="side-controls">
-          {/* Shield Stepper */}
-          <div className="mini-stepper" title="Active Shield (absorbs damage on Active Character)">
-            <StatIcon kind="shield" size={13} />
-            <span>Shield</span>
+          <div className="mini-stepper" title="Active Shield">
+            <StatIcon kind="shield" size={12} />
+            <span>{cs.shield}</span>
             <button
               type="button"
               className="mini-btn"
@@ -175,7 +172,6 @@ function SideBoard({
             >
               −
             </button>
-            <strong>{cs.shield}</strong>
             <button
               type="button"
               className="mini-btn"
@@ -186,10 +182,9 @@ function SideBoard({
             </button>
           </div>
 
-          {/* Crystallize Shield Stepper */}
-          <div className="mini-stepper" title="Crystallize Shield (max 2, absorbed first)">
-            <ElementIcon element="geo" size={12} />
-            <span>Cryst</span>
+          <div className="mini-stepper" title="Crystallize Shield (max 2)">
+            <ElementIcon element="geo" size={11} />
+            <span>{cs.crystallizeShield}</span>
             <button
               type="button"
               className="mini-btn"
@@ -201,7 +196,6 @@ function SideBoard({
             >
               −
             </button>
-            <strong>{cs.crystallizeShield}</strong>
             <button
               type="button"
               className="mini-btn"
@@ -217,15 +211,14 @@ function SideBoard({
 
           {totalShield > 0 && (
             <span className="micro-badge dr" title="Total active shield protection">
-              Total {totalShield}
+              Shield {totalShield}
             </span>
           )}
 
-          {/* Opponent Visible Dice Quick Control */}
           {!isPlayer && (
             <div className="mini-stepper" title="Opponent visible dice (powers Opponent Threat Check)">
-              <StatIcon kind="dice" size={13} />
-              <span>Dice</span>
+              <StatIcon kind="dice" size={12} />
+              <strong>{totalDice}</strong>
               <button
                 type="button"
                 className="mini-btn"
@@ -245,7 +238,6 @@ function SideBoard({
               >
                 −
               </button>
-              <strong>{totalDice}</strong>
               <button
                 type="button"
                 className="mini-btn"
@@ -260,7 +252,7 @@ function SideBoard({
                 type="button"
                 className={`toggle-chip ${showOppDiceEditor ? 'active' : ''}`}
                 onClick={() => setShowOppDiceEditor((v) => !v)}
-                style={{ padding: '1px 6px', marginLeft: 2 }}
+                style={{ padding: '1px 6px', border: 'none' }}
               >
                 {showOppDiceEditor ? 'Hide' : 'Edit'}
               </button>
@@ -271,7 +263,7 @@ function SideBoard({
 
       {/* Opponent Dice Detailed Editor */}
       {!isPlayer && showOppDiceEditor && (
-        <div className="opp-dice-drawer">
+        <div className="opp-dice-drawer" style={{ marginBottom: 10 }}>
           {DICE_DISPLAY_ORDER.map((die) => (
             <div key={die} className="opp-dice-chip">
               <ElementIcon element={die} size={13} />
@@ -327,8 +319,8 @@ function SideBoard({
         </div>
       )}
 
-      {/* 3 Character Cards */}
-      <div className="char-grid">
+      {/* 3 GITCG Character Cards */}
+      <div className="tcg-char-grid">
         {([0, 1, 2] as const).map((idx: CharacterIndex) => {
           const char = player.characters[idx];
           const isActive = player.activeIndex === idx;
@@ -337,17 +329,63 @@ function SideBoard({
           const elColor = ELEMENT_COLORS[char.element];
 
           return (
-            <article
-              key={`${side}-${idx}`}
-              className={`char-card ${isActive ? 'is-active' : ''} ${!char.alive ? 'is-ko' : ''} ${char.frozen ? 'is-frozen' : ''}`}
-              style={{ '--char-el-color': elColor } as CSSProperties}
-            >
-              {/* Top Row: Element Icon + Character Selector + Active/Set Active */}
-              <div className="char-top-row">
-                <div className="char-select-wrap">
-                  <ElementIcon element={char.element} size={17} />
+            <div key={`${side}-${idx}`} className="tcg-card-wrap">
+              <article
+                className={`tcg-card ${isActive ? 'is-active' : ''} ${!char.alive ? 'is-ko' : ''} ${char.frozen ? 'is-frozen' : ''}`}
+                style={{ '--char-el-color': elColor } as CSSProperties}
+              >
+                {/* Top-Left Crimson HP Gem */}
+                <div
+                  className={`hp-gem ${hpTone}`}
+                  title={`${char.name}: ${char.hp} / ${char.maxHp} HP`}
+                >
+                  {char.hp}
+                </div>
+
+                {/* Top-Center Elemental Crest */}
+                <div className="card-el-crest">
+                  <ElementIcon element={char.element} size={15} />
+                  <span style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 600 }}>
+                    {ELEMENT_LABELS[char.element]}
+                  </span>
+                </div>
+
+                {/* Right-Edge Vertical Energy Crystal Rail */}
+                <div className="energy-rail" aria-label={`${char.name} energy`}>
+                  {Array.from({ length: char.maxEnergy }, (_, pipIdx) => {
+                    const level = pipIdx + 1;
+                    const filled = char.energy >= level;
+                    return (
+                      <button
+                        key={level}
+                        type="button"
+                        className={`energy-crystal ${filled ? 'filled' : ''}`}
+                        onClick={() =>
+                          onUpdateState(
+                            setCharacterEnergy(
+                              state,
+                              side,
+                              idx,
+                              char.energy === level ? level - 1 : level,
+                            ),
+                          )
+                        }
+                        title={`Energy ${char.energy}/${char.maxEnergy} — click to set ${char.energy === level ? level - 1 : level}`}
+                        aria-label={`Energy ${level} of ${char.maxEnergy}`}
+                      >
+                        {filled && <StatIcon kind="energy" size={9} />}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Center Emblem Ring & Character Selector */}
+                <div className="tcg-portrait-area">
+                  <div className="tcg-emblem-ring">
+                    <ElementIcon element={char.element} size={30} />
+                  </div>
                   <select
-                    className="char-select"
+                    className="char-select-inline"
                     value={char.cardId}
                     aria-label={`${isPlayer ? 'Player' : 'Opponent'} slot ${idx + 1} character`}
                     onChange={(e) =>
@@ -359,127 +397,82 @@ function SideBoard({
                   >
                     {sortedCharacters.map((c) => (
                       <option key={c.id} value={c.id}>
-                        {c.name} ({ELEMENT_LABELS[c.element]})
+                        {c.name}
                       </option>
                     ))}
                   </select>
                 </div>
 
-                {isActive ? (
-                  <span className="active-badge">ACTIVE</span>
-                ) : (
+                {!char.alive && (
+                  <div className="ko-overlay-pill">
+                    <span>KO</span>
+                  </div>
+                )}
+
+                {/* Bottom Micro-Controls */}
+                <div className="tcg-card-controls">
+                  <div className="hp-micro-group">
+                    <button
+                      type="button"
+                      className="micro-step-btn"
+                      onClick={() => onUpdateState(adjustCharacterHp(state, side, idx, -1))}
+                      disabled={char.hp <= 0}
+                      aria-label={`Decrease ${char.name} HP`}
+                    >
+                      −
+                    </button>
+                    <button
+                      type="button"
+                      className="micro-step-btn"
+                      onClick={() => onUpdateState(adjustCharacterHp(state, side, idx, 1))}
+                      disabled={char.hp >= char.maxHp}
+                      aria-label={`Increase ${char.name} HP`}
+                    >
+                      +
+                    </button>
+                  </div>
+
+                  {isActive ? (
+                    <span className="active-tag">Active</span>
+                  ) : (
+                    <button
+                      type="button"
+                      className="set-active-pill"
+                      disabled={!char.alive}
+                      onClick={() =>
+                        onUpdateState(
+                          setActiveCharacterSlot(state, side, idx),
+                          `Synced active ${isPlayer ? 'character' : 'opponent'} to ${char.name}.`,
+                        )
+                      }
+                      title="Manually sync this character as Active (0 dice)"
+                    >
+                      Set Active
+                    </button>
+                  )}
+
                   <button
                     type="button"
-                    className="set-active-btn"
+                    className={`freeze-pill ${char.frozen ? 'is-frozen' : ''}`}
                     disabled={!char.alive}
-                    onClick={() =>
-                      onUpdateState(
-                        setActiveCharacterSlot(state, side, idx),
-                        `Synced active ${isPlayer ? 'character' : 'opponent'} to ${char.name}.`,
-                      )
-                    }
-                    title="Manually sync this character as Active (0 dice)"
+                    onClick={() => onUpdateState(toggleCharacterFrozen(state, side, idx))}
+                    title="Toggle Frozen status"
                   >
-                    Set Active
+                    <StatIcon kind="frozen" size={11} />
+                    {char.frozen && <span>Frozen</span>}
                   </button>
-                )}
-              </div>
-
-              {/* HP Bar & Steppers */}
-              <div className="hp-row">
-                <button
-                  type="button"
-                  className="mini-btn"
-                  onClick={() => onUpdateState(adjustCharacterHp(state, side, idx, -1))}
-                  disabled={char.hp <= 0}
-                  aria-label={`Decrease ${char.name} HP`}
-                >
-                  −
-                </button>
-                <div className="hp-bar-wrap">
-                  <div className="hp-label-line">
-                    <span className="inline-row" style={{ gap: 4 }}>
-                      <StatIcon kind="hp" size={12} />
-                      <strong>
-                        {char.hp} / {char.maxHp}
-                      </strong>
-                    </span>
-                    {!char.alive && <span className="ko-banner">KO</span>}
-                  </div>
-                  <div className="hp-track">
-                    <div
-                      className={`hp-fill ${hpTone}`}
-                      style={{ width: `${hpPct}%` }}
-                    />
-                  </div>
                 </div>
-                <button
-                  type="button"
-                  className="mini-btn"
-                  onClick={() => onUpdateState(adjustCharacterHp(state, side, idx, 1))}
-                  disabled={char.hp >= char.maxHp}
-                  aria-label={`Increase ${char.name} HP`}
-                >
-                  +
-                </button>
-              </div>
-
-              {/* Energy Pips & Frozen Toggle */}
-              <div className="energy-frozen-row">
-                <div className="energy-pips" aria-label={`${char.name} energy`}>
-                  {Array.from({ length: char.maxEnergy }, (_, pipIdx) => {
-                    const level = pipIdx + 1;
-                    const filled = char.energy >= level;
-                    return (
-                      <button
-                        key={level}
-                        type="button"
-                        className={`energy-pip ${filled ? 'filled' : ''}`}
-                        onClick={() =>
-                          onUpdateState(
-                            setCharacterEnergy(
-                              state,
-                              side,
-                              idx,
-                              char.energy === level ? level - 1 : level,
-                            ),
-                          )
-                        }
-                        title={`Set Energy to ${char.energy === level ? level - 1 : level} / ${char.maxEnergy}`}
-                        aria-label={`Energy ${level} of ${char.maxEnergy}`}
-                      >
-                        {filled && <StatIcon kind="energy" size={10} />}
-                      </button>
-                    );
-                  })}
-                  <span style={{ fontSize: 10.5, color: 'var(--text-muted)', marginLeft: 2 }}>
-                    {char.energy}/{char.maxEnergy}
-                  </span>
-                </div>
-
-                <button
-                  type="button"
-                  className={`frozen-btn ${char.frozen ? 'is-frozen' : ''}`}
-                  disabled={!char.alive}
-                  onClick={() =>
-                    onUpdateState(toggleCharacterFrozen(state, side, idx))
-                  }
-                  title="Toggle Frozen status"
-                >
-                  <StatIcon kind="frozen" size={12} />
-                  <span>{char.frozen ? 'Frozen' : 'Freeze'}</span>
-                </button>
-              </div>
+              </article>
 
               {/* 1-Click Elemental Aura Pills */}
-              <div className="aura-row" role="group" aria-label={`${char.name} elemental aura`}>
+              <div className="aura-pill-bar" role="group" aria-label={`${char.name} elemental aura`}>
                 {AURA_ELEMENTS.map((aura) => {
                   const isApplied = char.aura === aura;
                   return (
                     <button
                       key={aura}
                       type="button"
-                      className={`aura-pill ${isApplied ? 'active' : ''}`}
+                      className={`aura-dot-btn ${isApplied ? 'active' : ''}`}
                       style={{ '--aura-color': ELEMENT_COLORS[aura] } as CSSProperties}
                       disabled={!char.alive}
                       onClick={() =>
@@ -494,7 +487,7 @@ function SideBoard({
                 })}
               </div>
 
-              {/* Equipment / Status Micro-Badges */}
+              {/* Equipment / Buff Badges */}
               {(char.weaponCard ||
                 char.artifactCard ||
                 char.talentEquipped ||
@@ -513,37 +506,31 @@ function SideBoard({
                       ✦ {char.artifactCard.name}
                     </span>
                   )}
-                  {char.talentEquipped && (
-                    <span className="micro-badge buff">Talent</span>
-                  )}
+                  {char.talentEquipped && <span className="micro-badge buff">Talent</span>}
                   {char.infusion && (
                     <span className="micro-badge buff">
                       {ELEMENT_LABELS[char.infusion.element]} Infuse ({char.infusion.roundsLeft}r)
                     </span>
                   )}
                   {char.damageReductionUsages > 0 && (
-                    <span className="micro-badge dr">
-                      −{char.damageReductionThisRound} DMG
-                    </span>
+                    <span className="micro-badge dr">−{char.damageReductionThisRound} DMG</span>
                   )}
                   {char.normalAttackDiscountUsages > 0 && (
                     <span className="micro-badge buff">
                       NA −{char.normalAttackDiscount} ({char.normalAttackDiscountUsages})
                     </span>
                   )}
-                  {char.satiated && (
-                    <span className="micro-badge">Satiated</span>
-                  )}
+                  {char.satiated && <span className="micro-badge">Satiated</span>}
                 </div>
               )}
-            </article>
+            </div>
           );
         })}
       </div>
 
-      {/* Active Character Quick Skills Strip */}
-      {activeCard && activeChar.alive && (
-        <div className="skills-strip">
+      {/* Player Active Character Horizontal Skill Bar */}
+      {isPlayer && activeCard && activeChar.alive && (
+        <div className="skills-strip" style={{ marginTop: 10 }}>
           {([0, 1, 2] as const).map((skillIdx) => {
             const skill = activeCard.skills[skillIdx];
             const effective = getEffectiveSkillCost(player, activeChar, skill);
@@ -552,17 +539,17 @@ function SideBoard({
               canPayCost(player.dice, effective.cost, activeChar.element, activeChar.energy);
             const tag =
               skill.type === 'burst'
-                ? 'Burst'
+                ? 'Elemental Burst'
                 : skill.type === 'skill'
-                  ? 'Skill'
-                  : 'Normal';
+                  ? 'Elemental Skill'
+                  : 'Normal Attack';
 
             return (
               <button
                 key={skill.id}
                 type="button"
                 className={`skill-btn ${skill.type === 'burst' ? 'is-burst' : ''}`}
-                disabled={!isPlayer || !affordable || player.hasEndedRound || state.winner !== null}
+                disabled={!affordable || player.hasEndedRound || state.winner !== null}
                 onClick={() => onUsePlayerSkill?.(skillIdx)}
                 title={`${skill.name} — ${skill.description}`}
               >
@@ -577,15 +564,13 @@ function SideBoard({
                 </div>
                 <span className="skill-name">{skill.name}</span>
                 <div className="skill-meta">
-                  <span className="inline-row" style={{ gap: 3 }}>
-                    <ElementIcon element={skill.damageElement} size={12} />
-                    <strong>
-                      {skill.damage > 0 ? `${skill.damage} DMG` : 'Utility'}
-                    </strong>
+                  <span className="inline-row" style={{ gap: 4 }}>
+                    <ElementIcon element={skill.damageElement} size={13} />
+                    <strong>{skill.damage > 0 ? `${skill.damage} DMG` : 'Utility'}</strong>
                   </span>
                   {skill.energyGain > 0 && (
                     <span style={{ color: '#fde68a', fontSize: 10.5 }}>
-                      +{skill.energyGain}E
+                      +{skill.energyGain} Energy
                     </span>
                   )}
                   {skill.summonSpec && (
@@ -600,8 +585,8 @@ function SideBoard({
         </div>
       )}
 
-      {/* Summons Strip */}
-      <div className="zone-strip">
+      {/* Summons & Combat Statuses */}
+      <div className="zone-strip" style={{ marginTop: 8 }}>
         <span className="zone-label">Summons ({player.summons.length}/{MAX_SUMMONS})</span>
         {player.summons.map((summon, sIdx) => (
           <div
@@ -609,17 +594,10 @@ function SideBoard({
             className="summon-chip"
             style={{ '--summon-color': ELEMENT_COLORS[summon.element] } as CSSProperties}
           >
-            <ElementIcon element={summon.element} size={13} />
+            <ElementIcon element={summon.element} size={12} />
             <strong>{summon.name}</strong>
-            {summon.damage > 0 && (
-              <span style={{ color: '#fca5a5' }}>{summon.damage} DMG</span>
-            )}
-            {summon.heal > 0 && (
-              <span style={{ color: '#86efac' }}>+{summon.heal} HP</span>
-            )}
-            {summon.shield > 0 && (
-              <span style={{ color: '#fde68a' }}>+{summon.shield} Shd</span>
-            )}
+            {summon.damage > 0 && <span style={{ color: '#fca5a5' }}>{summon.damage} DMG</span>}
+            {summon.heal > 0 && <span style={{ color: '#86efac' }}>+{summon.heal} HP</span>}
             <button
               type="button"
               className="mini-btn"
@@ -663,16 +641,11 @@ function SideBoard({
             ))}
           </select>
         )}
-      </div>
 
-      {/* Supports & Combat Statuses Strip */}
-      <div className="zone-strip">
-        <span className="zone-label">Statuses &amp; Supports</span>
-
-        {/* Dendro Core */}
+        <span className="zone-label" style={{ marginLeft: 6 }}>Statuses</span>
         <div className="mini-stepper" title="Dendro Core (+2 DMG on next Pyro/Electro hit)">
-          <ElementIcon element="dendro" size={12} />
-          <span>Core</span>
+          <ElementIcon element="dendro" size={11} />
+          <span>Core {cs.dendroCore}</span>
           <button
             type="button"
             className="mini-btn"
@@ -684,7 +657,6 @@ function SideBoard({
           >
             −
           </button>
-          <strong>{cs.dendroCore}</strong>
           <button
             type="button"
             className="mini-btn"
@@ -698,10 +670,9 @@ function SideBoard({
           </button>
         </div>
 
-        {/* Catalyzing Field */}
         <div className="mini-stepper" title="Catalyzing Field (+1 DMG on next Electro/Dendro hit)">
-          <ElementIcon element="electro" size={12} />
-          <span>Cat</span>
+          <ElementIcon element="electro" size={11} />
+          <span>Cat {cs.catalyzingField}</span>
           <button
             type="button"
             className="mini-btn"
@@ -713,7 +684,6 @@ function SideBoard({
           >
             −
           </button>
-          <strong>{cs.catalyzingField}</strong>
           <button
             type="button"
             className="mini-btn"
@@ -727,7 +697,6 @@ function SideBoard({
           </button>
         </div>
 
-        {/* Fast Switch & Switch Discount toggles */}
         <button
           type="button"
           className={`toggle-chip ${cs.fastSwitchReady ? 'active' : ''}`}
@@ -736,7 +705,7 @@ function SideBoard({
           }
           title="Leave It to Me! — Next Switch is a Fast Action"
         >
-          <StatIcon kind="fast" size={11} />
+          <StatIcon kind="fast" size={10} />
           <span>Fast Switch</span>
         </button>
 
@@ -751,18 +720,6 @@ function SideBoard({
           <span>Switch −1</span>
         </button>
 
-        {cs.nextDamageBonusUsages > 0 && cs.nextDamageBonus > 0 && (
-          <span className="micro-badge buff">
-            +{cs.nextDamageBonus} DMG ({cs.nextDamageBonusUsages}u)
-          </span>
-        )}
-
-        {cs.nextSkillDiscountUsages > 0 && cs.nextSkillDiscount > 0 && (
-          <span className="micro-badge buff">
-            Skill −{cs.nextSkillDiscount} ({cs.nextSkillDiscountUsages}u)
-          </span>
-        )}
-
         {player.supports.map((sup, supIdx) => (
           <div key={`${sup.id}-${supIdx}`} className="support-chip">
             <strong>{sup.name}</strong>
@@ -773,9 +730,6 @@ function SideBoard({
               <span style={{ color: '#fde68a' }}>
                 {sup.counters}/{sup.triggerAt}
               </span>
-            )}
-            {sup.usedThisRound && (
-              <span style={{ color: 'var(--text-muted)', fontSize: 10 }}>used</span>
             )}
             <button
               type="button"
@@ -813,7 +767,7 @@ export function BoardView({
   );
 
   return (
-    <div className="board-stack">
+    <div className="duel-arena">
       <SideBoard
         side="opponent"
         player={state.opponent}
@@ -823,6 +777,20 @@ export function BoardView({
         summonTemplates={summonTemplates}
         onUpdateState={onUpdateState}
       />
+      <div className="clash-strip">
+        <div className="clash-group">
+          <span className="zone-label">Duel Field</span>
+          <span style={{ fontSize: 11.5, color: 'var(--text-secondary)' }}>
+            Round {state.round} •{' '}
+            {state.activePlayer === 'player' ? 'Your Action' : "Opponent's Action"}
+          </span>
+        </div>
+        <div className="clash-group">
+          <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>
+            Click Energy diamonds, Aura pills, or Set Active to sync live board
+          </span>
+        </div>
+      </div>
       <SideBoard
         side="player"
         player={state.player}

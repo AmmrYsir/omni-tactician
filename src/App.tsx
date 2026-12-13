@@ -397,11 +397,16 @@ export default function App() {
       <header className="command-bar">
         <div className="cmd-group">
           <div className="brand-mark">
-            <ElementIcon element="omni" size={20} />
-            <span className="brand-title">Omni Tactician</span>
+            <div className="brand-emblem">
+              <ElementIcon element="omni" size={18} />
+            </div>
+            <div className="brand-text-col">
+              <span className="brand-title">Omni Tactician</span>
+              <span className="brand-sub">Genius Invokation TCG</span>
+            </div>
           </div>
 
-          <span className="round-badge" title="Current Round">
+          <span className="round-medallion" title="Current Round">
             Round {state.round}
           </span>
 
@@ -412,7 +417,7 @@ export default function App() {
             title="Click to toggle active turn between You and Opponent"
           >
             <span>
-              Turn: {state.activePlayer === 'player' ? 'You' : 'Opponent'}
+              {state.activePlayer === 'player' ? 'Your Turn' : 'Opp Turn'}
             </span>
           </button>
 
@@ -424,13 +429,13 @@ export default function App() {
           >
             <StatIcon kind="crown" size={12} />
             <span>
-              Priority: {effectivePriority === 'player' ? 'You' : 'Opponent'}
+              {effectivePriority === 'player' ? '1st Priority' : '2nd Priority'}
             </span>
           </button>
 
           <button
             type="button"
-            className="cmd-btn amber"
+            className="cmd-btn"
             onClick={handleEndRound}
             disabled={state.winner !== null}
             title="Resolve End Phase (summon ticks, supports, clear frozen) and start next Round"
@@ -535,7 +540,7 @@ export default function App() {
 
           <button
             type="button"
-            className="cmd-btn primary"
+            className="cmd-btn gold"
             onClick={() => setIsBuilderOpen(true)}
           >
             <span>Card Builder</span>
@@ -578,9 +583,9 @@ export default function App() {
         </div>
       ) : null}
 
-      {/* Main Live Companion Grid */}
+      {/* Main Live Companion Tabletop */}
       <main className="workspace-grid">
-        <div className="col-board">
+        <div className="col-arena">
           <BoardView
             state={state}
             cardDb={cardDb}
@@ -589,7 +594,7 @@ export default function App() {
           />
         </div>
 
-        <div className="col-dice">
+        <div className="col-sidebar">
           <DiceHandPanel
             state={state}
             cardDb={cardDb}
@@ -597,9 +602,6 @@ export default function App() {
             onPlayCard={handlePlayCard}
             onTuneCard={handleTuneCard}
           />
-        </div>
-
-        <div className="col-solver">
           <SolverPanel
             state={state}
             cardDb={cardDb}

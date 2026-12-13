@@ -65,7 +65,6 @@ export function SolverPanel({
   const latestRequestIdRef = useRef(0);
   const latestInputsRef = useRef({ state, cardDb, preset });
 
-  // Initialize dedicated Web Worker once
   useEffect(() => {
     let worker: Worker | null = null;
     try {
@@ -111,7 +110,6 @@ export function SolverPanel({
 
   const canSolve = state.winner === null && !state.player.hasEndedRound;
 
-  // Debounced solve whenever state, cardDb, or preset changes
   useEffect(() => {
     latestInputsRef.current = { state, cardDb, preset };
     const reqId = latestRequestIdRef.current + 1;
@@ -172,28 +170,27 @@ export function SolverPanel({
   const activeMeta = TACTICAL_PRESET_META[preset];
 
   return (
-    <section className="panel" aria-label="Optimal Line Solver">
-      <div className="panel-header">
-        <h2 className="panel-title">
+    <section className="tavern-panel" aria-label="Optimal Line Solver">
+      <div className="tavern-panel-head">
+        <h2 className="tavern-title">
           <StatIcon kind="swords" size={14} />
           <span>Tactical Optimizer</span>
         </h2>
-        <div className="solver-meta">
-          {isSolving && (
-            <span className="inline-row" style={{ gap: 5, color: '#7dd3fc' }}>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--text-muted)' }}>
+          {isSolving ? (
+            <span className="inline-row" style={{ gap: 5, color: 'var(--gold-bright)' }}>
               <span className="solving-dot" />
               <span>Solving…</span>
             </span>
-          )}
-          {!isSolving && durationMs !== null && (
+          ) : durationMs !== null ? (
             <span>{durationMs.toFixed(1)} ms</span>
-          )}
+          ) : null}
         </div>
       </div>
 
-      <div className="panel-body">
-        {/* Tactical Preset Selector */}
-        <div className="preset-pills" role="radiogroup" aria-label="Tactical Scoring Preset">
+      <div className="tavern-body">
+        {/* Tactical Preset Tabs */}
+        <div className="preset-tabs" role="radiogroup" aria-label="Tactical Scoring Preset">
           {TACTICAL_PRESETS.map((p) => {
             const meta = TACTICAL_PRESET_META[p];
             return (
@@ -202,7 +199,7 @@ export function SolverPanel({
                 type="button"
                 role="radio"
                 aria-checked={preset === p}
-                className={`preset-pill ${preset === p ? 'active' : ''}`}
+                className={`preset-tab ${preset === p ? 'active' : ''}`}
                 onClick={() => onChangePreset(p)}
                 title={meta.description}
               >
@@ -253,48 +250,30 @@ export function SolverPanel({
                   key={line.id}
                   className={`line-card ${rank === 1 ? 'rank-1' : ''} ${line.isLethal ? 'is-lethal' : ''}`}
                 >
-                  {/* Line Header: Rank, Lethal, Score, DMG, KOs, Priority */}
-                  <div className="line-header">
-                    <div className="line-stats">
-                      <span className={`rank-badge ${rank === 1 ? 'top' : ''}`}>
+                  {/* Summary Header: Rank Medallion, Score, DMG, Badges */}
+                  <div className="line-summary-row">
+                    <div className="line-score-block">
+                      <span className={`rank-medallion ${rank === 1 ? 'top' : ''}`}>
                         #{rank}
                       </span>
-                      {line.isLethal && <span className="lethal-badge">LETHAL</span>}
-                      <span className="stat-pill" title="Position evaluation score">
-                        Score {line.score.toFixed(1)}
-                      </span>
-                      <span className="stat-pill dmg" title="Total direct + summon damage">
-                        <StatIcon kind="swords" size={11} />
-                        <span>{line.totalDamage} DMG</span>
-                      </span>
-                      {line.expectedEndPhaseDamage > 0 && (
-                        <span
-                          className="stat-pill ep-dmg"
-                          title="Expected End-Phase summon damage"
-                        >
-                          +{line.expectedEndPhaseDamage} End-Phase
+                      <div className="score-readout">
+                        <span className="score-label">Score</span>
+                        <span className="score-val">{line.score.toFixed(1)}</span>
+                      </div>
+                      <div className="line-dmg-block" style={{ marginLeft: 6 }}>
+                        <span className="dmg-val">{line.totalDamage} DMG</span>
+                        <span style={{ fontSize: 10.5, color: 'var(--text-secondary)' }}>
+                          {line.claimsFirstPlayer ? '1st Priority' : 'Passes 2nd'}
+                          {line.expectedEndPhaseDamage > 0
+                            ? ` • +${line.expectedEndPhaseDamage} End-Phase`
+                            : ''}
+                          {line.kos > 0 ? ` • ${line.kos} KO` : ''}
                         </span>
-                      )}
-                      {line.kos > 0 && (
-                        <span className="stat-pill ko">
-                          {line.kos} KO{line.kos > 1 ? 's' : ''}
-                        </span>
-                      )}
-                      {line.claimsFirstPlayer && (
-                        <span
-                          className="stat-pill priority"
-                          title="Claims First-Player Priority for next round"
-                        >
-                          <StatIcon kind="crown" size={11} />
-                          <span>1st Priority</span>
-                        </span>
-                      )}
+                      </div>
                     </div>
-                  </div>
 
-                  {/* Reaction Badges */}
-                  {reactions.length > 0 && (
-                    <div className="inline-row" style={{ gap: 4 }}>
+                    <div className="line-badges-right">
+                      {line.isLethal && <span className="lethal-badge">LETHAL</span>}
                       {reactions.map(({ rx, count }) => (
                         <span
                           key={rx}
@@ -306,9 +285,9 @@ export function SolverPanel({
                         </span>
                       ))}
                     </div>
-                  )}
+                  </div>
 
-                  {/* Opponent Threat Check Pill */}
+                  {/* Opponent Threat Bar */}
                   <div className={`threat-bar ${threatMeta.className}`}>
                     <StatIcon kind="threat" size={13} />
                     <div>
@@ -316,8 +295,8 @@ export function SolverPanel({
                     </div>
                   </div>
 
-                  {/* Step-by-Step Click-to-Apply Sequence */}
-                  <div className="steps-list">
+                  {/* Vertical Click-to-Apply Timeline */}
+                  <div className="timeline-steps">
                     {line.steps.map((step, sIdx) => {
                       const inPrefix =
                         hoveredStep !== null &&
@@ -328,7 +307,7 @@ export function SolverPanel({
                         <button
                           key={`${line.id}-step-${sIdx}`}
                           type="button"
-                          className={`step-btn ${inPrefix ? 'in-prefix' : ''}`}
+                          className={`timeline-step-btn ${inPrefix ? 'in-prefix' : ''}`}
                           onMouseEnter={() =>
                             setHoveredStep({ lineId: line.id, stepIndex: sIdx })
                           }
@@ -337,11 +316,10 @@ export function SolverPanel({
                           title={`Click to apply steps 1–${sIdx + 1}`}
                         >
                           <span className="step-left">
-                            <span className="step-num">{sIdx + 1}</span>
                             {step.isFastAction ? (
-                              <StatIcon kind="fast" size={12} />
+                              <StatIcon kind="fast" size={11} />
                             ) : (
-                              <StatIcon kind="swords" size={12} />
+                              <StatIcon kind="swords" size={11} />
                             )}
                             <span className="step-label">{step.label}</span>
                           </span>
@@ -362,7 +340,7 @@ export function SolverPanel({
                     })}
                   </div>
 
-                  {/* Footer: Remaining Dice & Apply Full Line */}
+                  {/* Footer: Remaining Dice & Apply Full Line CTA */}
                   <div className="line-footer">
                     <div className="dice-chip-list" title="Remaining dice after this line">
                       <span style={{ fontSize: 10.5, color: 'var(--text-muted)' }}>
@@ -382,11 +360,9 @@ export function SolverPanel({
 
                     <button
                       type="button"
-                      className={`cmd-btn ${rank === 1 ? 'primary' : ''}`}
-                      style={{ padding: '4px 10px', fontSize: 11.5 }}
-                      onClick={() =>
-                        onApplyLinePrefix(line, line.steps.length - 1)
-                      }
+                      className={`cmd-btn ${rank === 1 ? 'gold' : 'primary'}`}
+                      style={{ padding: '5px 12px', fontSize: 11.5 }}
+                      onClick={() => onApplyLinePrefix(line, line.steps.length - 1)}
                     >
                       Apply Full Line
                     </button>

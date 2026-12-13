@@ -1,4 +1,4 @@
-import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import {
   exportBundleToJson,
   importBundleFromJson,
@@ -340,17 +340,17 @@ export function CardBuilder({
     null,
   );
 
-  // Close modal on Escape key
+  const dialogRef = useRef<HTMLDialogElement | null>(null);
+
   useEffect(() => {
-    if (!isOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isOpen, onClose]);
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (isOpen && !dialog.open) {
+      dialog.showModal();
+    } else if (!isOpen && dialog.open) {
+      dialog.close();
+    }
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -562,32 +562,32 @@ export function CardBuilder({
   };
 
   return (
-    <div
-      className="modal-backdrop"
-      role="presentation"
+    <dialog
+      ref={dialogRef}
+      className="builder-dialog"
+      aria-labelledby="card-builder-title"
+      {...({ closedby: 'any' } as Record<string, unknown>)}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div
-        className="modal-dialog"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="card-builder-title"
-      >
-        <div className="modal-header">
-          <h2 id="card-builder-title" className="modal-title">
-            Custom Card Builder &amp; Bundle Manager
-          </h2>
-          <button
-            type="button"
-            className="cmd-btn"
-            onClick={onClose}
-            aria-label="Close Card Builder"
-          >
-            Close (Esc)
-          </button>
-        </div>
+      <div className="modal-header">
+        <h2 id="card-builder-title" className="modal-title">
+          Custom Card Builder &amp; Bundle Manager
+        </h2>
+        <button
+          type="button"
+          className="cmd-btn"
+          onClick={onClose}
+          aria-label="Close Card Builder"
+        >
+          Close (Esc)
+        </button>
+      </div>
 
         <div className="modal-tabs" role="tablist">
           <button
@@ -1471,7 +1471,6 @@ export function CardBuilder({
             </div>
           )}
         </div>
-      </div>
-    </div>
+    </dialog>
   );
 }
